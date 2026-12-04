@@ -28,9 +28,9 @@
 
 \section{Decisiones de diseño}
 
-Documentamos \textbf{Solicitudes y documentos} porque, según la tabla de servicios de la FORM-TL-02, es el dueño del expediente del estudiante y atiende ocho de las doce historias de usuario. Partimos de los endpoints de esa tabla y los ajustamos a las reglas de la guía. El contrato usa OpenAPI~3.0.3.
+Documentamos \textbf{Solicitudes y documentos} porque, según la tabla de servicios de la FORM-TL-02, es el dueño del expediente del estudiante y atiende ocho de las doce historias de usuario. Partimos de los endpoints de esa tabla y los ajustamos a las reglas de la guía. El contrato usa OpenAPI~3.0.3 y valida sin errores en Swagger Editor.
 
-\textbf{Nombres de los recursos.} El recurso principal es \ruta{/api/v1/solicitudes}, en plural y sin verbos. Las versiones del informe son \ruta{/solicitudes/\{id\}/informes}, porque cada versión pertenece a una solicitud y no existe sin ella. El reporte de URKUND es \ruta{/solicitudes/\{id\}/reporte-urkund}, en singular, porque cada expediente tiene un solo reporte vigente: no es una colección. Cambiamos dos rutas de la TL-02. \ruta{/solicitudes/asignadas} pasó a ser el mismo listado \ruta{GET /solicitudes}, que filtra según el rol del JWT, porque «asignadas» no es un recurso sino un filtro. Los reportes del período (HU-12) quedan para E2. Todas las rutas llevan \ruta{/v1}, así que el gateway enruta ahora \ruta{/api/v1/solicitudes}.
+\textbf{Nombres de los recursos.} El recurso principal es \ruta{/api/v1/solicitudes}, en plural y sin verbos. Las versiones del informe son \ruta{/solicitudes/\{id\}/informes}, porque cada versión pertenece a una solicitud y no existe sin ella. El reporte de URKUND es \ruta{/solicitudes/\{id\}/reporte-urkund}, en singular, porque cada expediente tiene un solo reporte vigente: no es una colección. Cambiamos dos rutas de la TL-02. \ruta{/solicitudes/asignadas} pasó a ser el mismo listado \ruta{GET /solicitudes}, que filtra según el rol del JWT, porque «asignadas» no es un recurso sino un filtro. Los reportes del período (HU-12) quedan para E2. Todas las rutas llevan \ruta{/v1}, así que en E2 el gateway tiene que enrutar \ruta{/api/v1/solicitudes}.
 
 \textbf{Verbos y códigos de estado.} \ruta{POST} crea y responde 201 con la cabecera \ruta{Location}; usamos 201 y no 200 porque se crea un recurso nuevo. \ruta{GET} consulta y responde 200. El reporte de URKUND usa \ruta{PUT} porque reemplaza el reporte anterior: enviarlo dos veces deja el mismo resultado. Todos los endpoints responden 400 si los datos no son válidos (por ejemplo, un PDF de más de 20~MB o un porcentaje fuera de 0 a 100), 401 si falta el JWT o está vencido, 404 si la solicitud no existe y 500 ante un error del servidor. Agregamos 403 donde importa el rol: un estudiante que pide una solicitud ajena o alguien que no es el director registrando el reporte (RNF-06).
 
@@ -58,5 +58,34 @@ Documentamos \textbf{Solicitudes y documentos} porque, según la tabla de servic
     \bottomrule
   \end{tabularx}
 \end{table}
+
+\section{Aportes de los integrantes}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Qué hizo cada integrante.}
+  \label{tab:aportes}
+  \begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Integrante} & \textbf{Aporte} \\
+    \midrule
+    Dariem Benites & Responsable de la base del contrato (información del API, JWT, esquemas, formato de errores y los tres endpoints de solicitudes), de este documento y de la carátula. Todo lo preparó con Claude. \\
+    Elian Mendoza & Subió los tres endpoints de informes y del reporte de URKUND, que preparó Claude. Validó el contrato completo en Swagger Editor y tomó la captura (\ruta{docs/figuras/Captura-Evidencia.png}). \\
+    Erwin Bueno & Importó en Postman la colección y el entorno que preparó Claude, los exportó desde su Postman y los subió. Tomó ocho capturas del proceso (\ruta{evidencias/capturas/postman/}). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Los commits de cada uno están en el historial del repositorio.
+
+\section{Declaración de uso de inteligencia artificial}
+
+\noindent
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}l >{\raggedright\arraybackslash}X@{}}
+  Herramienta: & Claude (Anthropic), modelo Claude Opus 5.5, en la aplicación Claude Code. \\
+  Para qué se usó: & Leer la tabla de servicios y las historias de usuario de la TL-02; redactar el contrato OpenAPI completo y partirlo en la parte de Dariem y la de Elian; generar la colección y el entorno de Postman con un script que copia los ejemplos del contrato; redactar las instrucciones de Elian y Erwin, este documento y la carátula; y escribir los mensajes, hacer los commits y enviar al repositorio la parte de Dariem, desde su cuenta. Los seis commits del 1 de diciembre dividen un trabajo que ya estaba preparado. \\[4pt]
+  Cómo se verificó: & El contrato se validó con \ruta{openapi-spec-validator} y, por Elian, en Swagger Editor. Erwin importó la colección en Postman y puso un ejemplo junto al del contrato. Un script de Claude comparó las 32 respuestas de la colección exportada con el contrato y no encontró diferencias. \\
+\end{tabularx}
 
 \end{document}
