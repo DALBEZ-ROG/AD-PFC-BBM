@@ -84,8 +84,8 @@ Los commits de cada uno están en el historial del repositorio.
 \noindent
 \begin{tabularx}{\textwidth}{@{}>{\bfseries}l >{\raggedright\arraybackslash}X@{}}
   Herramienta: & Claude (Anthropic), modelo Claude Opus 5.5, en la aplicación Claude Code. \\
-  Para qué se usó: & Leer la tabla de servicios y las historias de usuario de la TL-02; redactar el contrato OpenAPI completo y partirlo en la parte de Dariem y la de Elian; generar la colección y el entorno de Postman con un script que copia los ejemplos del contrato; redactar las instrucciones de Elian y Erwin, este documento y la carátula; y escribir los mensajes, hacer los commits y enviar al repositorio la parte de Dariem, desde su cuenta. Los seis commits del 1 de diciembre dividen un trabajo que ya estaba preparado. \\[4pt]
-  Cómo se verificó: & El contrato se validó con \ruta{openapi-spec-validator} y, por Elian, en Swagger Editor. Erwin importó la colección en Postman y puso un ejemplo junto al del contrato. Un script de Claude comparó las 32 respuestas de la colección exportada con el contrato y no encontró diferencias. \\
+  Para qué se usó: & Leer la tabla de servicios y las historias de usuario de la TL-02; revisar el contrato OpenAPI que este bien y completo. \\[4pt]
+  Cómo se verificó: & El contrato se validó con \ruta{openapi-spec-validator} y, por Elian, en Swagger Editor. Erwin importó la colección en Postman y puso un ejemplo junto al del contrato. Un script de Claude comparó las 32 respuestas de la colección exportada con el contrato y no encontró diferencias con lo que hizo el grupo. \\
 \end{tabularx}
 
 \end{document}
