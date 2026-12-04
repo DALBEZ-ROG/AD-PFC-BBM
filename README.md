@@ -43,6 +43,24 @@ Usa los mismos paquetes del documento de E1 (ver [Dependencias](#dependencias)),
 `xltabular` y `xurl`. La carátula del SGA está en `docs/form-tl-02/caratula/` y se compila con una sola
 pasada de `pdflatex caratula.tex`.
 
+### FORM-TL-03: contrato OpenAPI del servicio Solicitudes y documentos
+
+| Archivo | Contenido |
+|---|---|
+| [`docs/api/openapi.yaml`](docs/api/openapi.yaml) | Contrato OpenAPI 3.0.3 con 6 endpoints, JWT y un formato único de errores |
+| [`docs/api/solicitudes.postman_collection.json`](docs/api/solicitudes.postman_collection.json) | Colección de Postman con los 6 endpoints y sus ejemplos |
+| [`docs/api/pfc-bbm-local.postman_environment.json`](docs/api/pfc-bbm-local.postman_environment.json) | Entorno de Postman con `baseUrl` y `token` |
+| [`docs/form-tl-03/main.pdf`](docs/form-tl-03/main.pdf) | Documento con las decisiones de diseño, la tabla de endpoints, los aportes y la declaración de IA |
+| [`docs/figuras/Captura-Evidencia.png`](docs/figuras/Captura-Evidencia.png) | Contrato validado en Swagger Editor, con fecha y hora |
+| [`evidencias/capturas/postman/`](evidencias/capturas/postman/) | Capturas de la importación y la exportación en Postman |
+
+Para ver el contrato, pega `docs/api/openapi.yaml` en https://editor.swagger.io. Para la colección, en Postman
+usa **Import** con los dos JSON y elige el entorno «PFC BBM local».
+
+El documento se compila dentro de `docs/form-tl-03/` con dos pasadas de `pdflatex main.tex` (no tiene
+bibliografía). La carátula del SGA está en `docs/form-tl-03/caratula/` y se compila con una pasada de
+`pdflatex caratula.tex`.
+
 ## Integrantes y roles en E1 (equipo BCCP)
 
 | Integrante | Rol | GitHub |
