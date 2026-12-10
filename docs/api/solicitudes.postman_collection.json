@@ -1,1686 +1,1348 @@
 {
-  "info": {
-    "_postman_id": "3f08672a-66fc-4e24-8204-165376179d21",
-    "name": "API de Solicitudes y documentos v1.0.0",
-    "description": "Colección del contrato docs/api/openapi.yaml. Usa las variables de entorno {{baseUrl}} y {{token}} del entorno «PFC BBM local».",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "_exporter_id": "51932016",
-    "_collection_link": "https://go.postman.co/collection/51932016-3f08672a-66fc-4e24-8204-165376179d21?source=collection_link"
-  },
-  "item": [
-    {
-      "name": "Solicitudes",
-      "item": [
-        {
-          "name": "POST /api/v1/solicitudes  (Registrar una solicitud de pre-sustentación)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"periodo\": \"SPA-2026-2027\",\n  \"titulo\": \"Aplicación móvil para el control de asistencia con reconocimiento facial\",\n  \"tutorCorreo\": \"candrade@uteq.edu.ec\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "{{baseUrl}}/api/v1/solicitudes",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "solicitudes"
-              ]
-            },
-            "description": "Registrar una solicitud de pre-sustentación\n\nEl estudiante autenticado registra su solicitud (HU-01). El servicio toma el estudiante del JWT,\nle asigna un identificador y la deja en estado ENVIADA.\n"
-          },
-          "response": [
-            {
-              "name": "201 Solicitud registrada",
-              "originalRequest": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"periodo\": \"SPA-2026-2027\",\n  \"titulo\": \"Aplicación móvil para el control de asistencia con reconocimiento facial\",\n  \"tutorCorreo\": \"candrade@uteq.edu.ec\"\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                },
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/solicitudes",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "solicitudes"
-                  ]
-                },
-                "description": "Registrar una solicitud de pre-sustentación\n\nEl estudiante autenticado registra su solicitud (HU-01). El servicio toma el estudiante del JWT,\nle asigna un identificador y la deja en estado ENVIADA.\n"
-              },
-              "status": "Created",
-              "code": 201,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"id\": \"SOL-2026-014\",\n  \"periodo\": \"SPA-2026-2027\",\n  \"titulo\": \"Aplicación móvil para el control de asistencia con reconocimiento facial\",\n  \"estudiante\": {\n    \"nombre\": \"Ana Lucía Vera Mora\",\n    \"correo\": \"avera@uteq.edu.ec\"\n  },\n  \"tutor\": {\n    \"nombre\": \"Carlos Andrade Ruiz\",\n    \"correo\": \"candrade@uteq.edu.ec\"\n  },\n  \"estado\": \"ENVIADA\",\n  \"informeCargado\": false,\n  \"reporteUrkundCargado\": false,\n  \"porcentajeUrkund\": null,\n  \"fechaRegistro\": \"2026-12-02T09:30:00-05:00\",\n  \"fechaActualizacion\": \"2026-12-02T09:30:00-05:00\"\n}"
-            },
-            {
-              "name": "400 Faltan datos o tienen un formato incorrecto",
-              "originalRequest": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"periodo\": \"SPA-2026-2027\",\n  \"titulo\": \"Aplicación móvil para el control de asistencia con reconocimiento facial\",\n  \"tutorCorreo\": \"candrade@uteq.edu.ec\"\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                },
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/solicitudes",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "solicitudes"
-                  ]
-                },
-                "description": "Registrar una solicitud de pre-sustentación\n\nEl estudiante autenticado registra su solicitud (HU-01). El servicio toma el estudiante del JWT,\nle asigna un identificador y la deja en estado ENVIADA.\n"
-              },
-              "status": "Bad Request",
-              "code": 400,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"codigo\": \"SOLICITUD_INVALIDA\",\n  \"mensaje\": \"La solicitud tiene datos incompletos\",\n  \"estado\": 400,\n  \"ruta\": \"/api/v1/solicitudes\",\n  \"fecha\": \"2026-12-02T09:30:00-05:00\",\n  \"detalles\": [\n    {\n      \"campo\": \"titulo\",\n      \"problema\": \"debe tener al menos 10 caracteres\"\n    },\n    {\n      \"campo\": \"tutorCorreo\",\n      \"problema\": \"no es un correo válido\"\n    }\n  ]\n}"
-            },
-            {
-              "name": "401 Falta el JWT, está vencido o su firma no es válida",
-              "originalRequest": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"periodo\": \"SPA-2026-2027\",\n  \"titulo\": \"Aplicación móvil para el control de asistencia con reconocimiento facial\",\n  \"tutorCorreo\": \"candrade@uteq.edu.ec\"\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                },
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/solicitudes",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "solicitudes"
-                  ]
-                },
-                "description": "Registrar una solicitud de pre-sustentación\n\nEl estudiante autenticado registra su solicitud (HU-01). El servicio toma el estudiante del JWT,\nle asigna un identificador y la deja en estado ENVIADA.\n"
-              },
-              "status": "Unauthorized",
-              "code": 401,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"codigo\": \"NO_AUTENTICADO\",\n  \"mensaje\": \"Inicie sesión para continuar\",\n  \"estado\": 401,\n  \"ruta\": \"/api/v1/solicitudes\",\n  \"fecha\": \"2026-12-02T10:20:00-05:00\",\n  \"detalles\": []\n}"
-            },
-            {
-              "name": "404 El período o el tutor indicado no existe",
-              "originalRequest": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"periodo\": \"SPA-2026-2027\",\n  \"titulo\": \"Aplicación móvil para el control de asistencia con reconocimiento facial\",\n  \"tutorCorreo\": \"candrade@uteq.edu.ec\"\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                },
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/solicitudes",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "solicitudes"
-                  ]
-                },
-                "description": "Registrar una solicitud de pre-sustentación\n\nEl estudiante autenticado registra su solicitud (HU-01). El servicio toma el estudiante del JWT,\nle asigna un identificador y la deja en estado ENVIADA.\n"
-              },
-              "status": "Not Found",
-              "code": 404,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"codigo\": \"TUTOR_NO_ENCONTRADO\",\n  \"mensaje\": \"No existe un docente con el correo candrade@uteq.edu.ec\",\n  \"estado\": 404,\n  \"ruta\": \"/api/v1/solicitudes\",\n  \"fecha\": \"2026-12-02T09:30:00-05:00\",\n  \"detalles\": []\n}"
-            },
-            {
-              "name": "500 Error inesperado del servidor",
-              "originalRequest": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"periodo\": \"SPA-2026-2027\",\n  \"titulo\": \"Aplicación móvil para el control de asistencia con reconocimiento facial\",\n  \"tutorCorreo\": \"candrade@uteq.edu.ec\"\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                },
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/solicitudes",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "solicitudes"
-                  ]
-                },
-                "description": "Registrar una solicitud de pre-sustentación\n\nEl estudiante autenticado registra su solicitud (HU-01). El servicio toma el estudiante del JWT,\nle asigna un identificador y la deja en estado ENVIADA.\n"
-              },
-              "status": "Internal Server Error",
-              "code": 500,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"codigo\": \"ERROR_INTERNO\",\n  \"mensaje\": \"Ocurrió un error inesperado. Intente de nuevo en unos minutos\",\n  \"estado\": 500,\n  \"ruta\": \"/api/v1/solicitudes\",\n  \"fecha\": \"2026-12-02T10:20:00-05:00\",\n  \"detalles\": []\n}"
-            }
-          ]
-        },
-        {
-          "name": "GET /api/v1/solicitudes  (Listar solicitudes con paginación)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/api/v1/solicitudes?periodo=SPA-2026-2027&pagina=1&tamano=20",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "solicitudes"
-              ],
-              "query": [
-                {
-                  "key": "periodo",
-                  "value": "SPA-2026-2027",
-                  "description": "Período académico"
-                },
-                {
-                  "key": "estado",
-                  "value": "",
-                  "description": "Filtra por estado de la solicitud",
-                  "disabled": true
-                },
-                {
-                  "key": "pagina",
-                  "value": "1",
-                  "description": "Número de página, empieza en 1"
-                },
-                {
-                  "key": "tamano",
-                  "value": "20",
-                  "description": "Cantidad de elementos por página"
-                }
-              ]
-            },
-            "description": "Listar solicitudes con paginación\n\nEl coordinador de titulación revisa las solicitudes del período y las filtra por estado (HU-05).\nUn miembro del tribunal recibe solo los expedientes que tiene asignados (HU-07), y un estudiante,\nsolo las suyas (HU-04). El filtro por rol lo aplica el servicio con el rol del JWT.\n"
-          },
-          "response": [
-            {
-              "name": "200 Una página de solicitudes",
-              "originalRequest": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/solicitudes?periodo=SPA-2026-2027&pagina=1&tamano=20",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "solicitudes"
-                  ],
-                  "query": [
-                    {
-                      "key": "periodo",
-                      "value": "SPA-2026-2027",
-                      "description": "Período académico"
-                    },
-                    {
-                      "key": "estado",
-                      "value": "",
-                      "description": "Filtra por estado de la solicitud",
-                      "disabled": true
-                    },
-                    {
-                      "key": "pagina",
-                      "value": "1",
-                      "description": "Número de página, empieza en 1"
-                    },
-                    {
-                      "key": "tamano",
-                      "value": "20",
-                      "description": "Cantidad de elementos por página"
-                    }
-                  ]
-                },
-                "description": "Listar solicitudes con paginación\n\nEl coordinador de titulación revisa las solicitudes del período y las filtra por estado (HU-05).\nUn miembro del tribunal recibe solo los expedientes que tiene asignados (HU-07), y un estudiante,\nsolo las suyas (HU-04). El filtro por rol lo aplica el servicio con el rol del JWT.\n"
-              },
-              "status": "OK",
-              "code": 200,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"contenido\": [\n    {\n      \"id\": \"SOL-2026-014\",\n      \"periodo\": \"SPA-2026-2027\",\n      \"titulo\": \"Aplicación móvil para el control de asistencia con reconocimiento facial\",\n      \"estudiante\": {\n        \"nombre\": \"Ana Lucía Vera Mora\",\n        \"correo\": \"avera@uteq.edu.ec\"\n      },\n      \"tutor\": {\n        \"nombre\": \"Carlos Andrade Ruiz\",\n        \"correo\": \"candrade@uteq.edu.ec\"\n      },\n      \"estado\": \"EN_REVISION\",\n      \"informeCargado\": true,\n      \"reporteUrkundCargado\": true,\n      \"porcentajeUrkund\": 8.5,\n      \"fechaRegistro\": \"2026-12-02T09:30:00-05:00\",\n      \"fechaActualizacion\": \"2026-12-03T16:10:00-05:00\"\n    },\n    {\n      \"id\": \"SOL-2026-015\",\n      \"periodo\": \"SPA-2026-2027\",\n      \"titulo\": \"Sistema web para la gestión de inventario de laboratorios de la FCC\",\n      \"estudiante\": {\n        \"nombre\": \"Luis Fernando Mora Cedeño\",\n        \"correo\": \"lmora@uteq.edu.ec\"\n      },\n      \"tutor\": {\n        \"nombre\": \"María José Paredes León\",\n        \"correo\": \"mparedes@uteq.edu.ec\"\n      },\n      \"estado\": \"ENVIADA\",\n      \"informeCargado\": true,\n      \"reporteUrkundCargado\": false,\n      \"porcentajeUrkund\": null,\n      \"fechaRegistro\": \"2026-12-02T11:05:00-05:00\",\n      \"fechaActualizacion\": \"2026-12-02T11:20:00-05:00\"\n    }\n  ],\n  \"pagina\": 1,\n  \"tamano\": 20,\n  \"totalElementos\": 2,\n  \"totalPaginas\": 1\n}"
-            },
-            {
-              "name": "400 Algún parámetro de la consulta no es válido",
-              "originalRequest": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/solicitudes?periodo=SPA-2026-2027&pagina=1&tamano=20",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "solicitudes"
-                  ],
-                  "query": [
-                    {
-                      "key": "periodo",
-                      "value": "SPA-2026-2027",
-                      "description": "Período académico"
-                    },
-                    {
-                      "key": "estado",
-                      "value": "",
-                      "description": "Filtra por estado de la solicitud",
-                      "disabled": true
-                    },
-                    {
-                      "key": "pagina",
-                      "value": "1",
-                      "description": "Número de página, empieza en 1"
-                    },
-                    {
-                      "key": "tamano",
-                      "value": "20",
-                      "description": "Cantidad de elementos por página"
-                    }
-                  ]
-                },
-                "description": "Listar solicitudes con paginación\n\nEl coordinador de titulación revisa las solicitudes del período y las filtra por estado (HU-05).\nUn miembro del tribunal recibe solo los expedientes que tiene asignados (HU-07), y un estudiante,\nsolo las suyas (HU-04). El filtro por rol lo aplica el servicio con el rol del JWT.\n"
-              },
-              "status": "Bad Request",
-              "code": 400,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"codigo\": \"PARAMETRO_INVALIDO\",\n  \"mensaje\": \"El tamaño de página debe estar entre 1 y 100\",\n  \"estado\": 400,\n  \"ruta\": \"/api/v1/solicitudes\",\n  \"fecha\": \"2026-12-02T10:00:00-05:00\",\n  \"detalles\": [\n    {\n      \"campo\": \"tamano\",\n      \"problema\": \"debe ser menor o igual que 100\"\n    }\n  ]\n}"
-            },
-            {
-              "name": "401 Falta el JWT, está vencido o su firma no es válida",
-              "originalRequest": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/solicitudes?periodo=SPA-2026-2027&pagina=1&tamano=20",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "solicitudes"
-                  ],
-                  "query": [
-                    {
-                      "key": "periodo",
-                      "value": "SPA-2026-2027",
-                      "description": "Período académico"
-                    },
-                    {
-                      "key": "estado",
-                      "value": "",
-                      "description": "Filtra por estado de la solicitud",
-                      "disabled": true
-                    },
-                    {
-                      "key": "pagina",
-                      "value": "1",
-                      "description": "Número de página, empieza en 1"
-                    },
-                    {
-                      "key": "tamano",
-                      "value": "20",
-                      "description": "Cantidad de elementos por página"
-                    }
-                  ]
-                },
-                "description": "Listar solicitudes con paginación\n\nEl coordinador de titulación revisa las solicitudes del período y las filtra por estado (HU-05).\nUn miembro del tribunal recibe solo los expedientes que tiene asignados (HU-07), y un estudiante,\nsolo las suyas (HU-04). El filtro por rol lo aplica el servicio con el rol del JWT.\n"
-              },
-              "status": "Unauthorized",
-              "code": 401,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"codigo\": \"NO_AUTENTICADO\",\n  \"mensaje\": \"Inicie sesión para continuar\",\n  \"estado\": 401,\n  \"ruta\": \"/api/v1/solicitudes\",\n  \"fecha\": \"2026-12-02T10:20:00-05:00\",\n  \"detalles\": []\n}"
-            },
-            {
-              "name": "404 El período no existe",
-              "originalRequest": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/solicitudes?periodo=SPA-2026-2027&pagina=1&tamano=20",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "solicitudes"
-                  ],
-                  "query": [
-                    {
-                      "key": "periodo",
-                      "value": "SPA-2026-2027",
-                      "description": "Período académico"
-                    },
-                    {
-                      "key": "estado",
-                      "value": "",
-                      "description": "Filtra por estado de la solicitud",
-                      "disabled": true
-                    },
-                    {
-                      "key": "pagina",
-                      "value": "1",
-                      "description": "Número de página, empieza en 1"
-                    },
-                    {
-                      "key": "tamano",
-                      "value": "20",
-                      "description": "Cantidad de elementos por página"
-                    }
-                  ]
-                },
-                "description": "Listar solicitudes con paginación\n\nEl coordinador de titulación revisa las solicitudes del período y las filtra por estado (HU-05).\nUn miembro del tribunal recibe solo los expedientes que tiene asignados (HU-07), y un estudiante,\nsolo las suyas (HU-04). El filtro por rol lo aplica el servicio con el rol del JWT.\n"
-              },
-              "status": "Not Found",
-              "code": 404,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"codigo\": \"PERIODO_NO_ENCONTRADO\",\n  \"mensaje\": \"No existe el período SPA-2030-2031\",\n  \"estado\": 404,\n  \"ruta\": \"/api/v1/solicitudes\",\n  \"fecha\": \"2026-12-02T10:00:00-05:00\",\n  \"detalles\": []\n}"
-            },
-            {
-              "name": "500 Error inesperado del servidor",
-              "originalRequest": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/solicitudes?periodo=SPA-2026-2027&pagina=1&tamano=20",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "solicitudes"
-                  ],
-                  "query": [
-                    {
-                      "key": "periodo",
-                      "value": "SPA-2026-2027",
-                      "description": "Período académico"
-                    },
-                    {
-                      "key": "estado",
-                      "value": "",
-                      "description": "Filtra por estado de la solicitud",
-                      "disabled": true
-                    },
-                    {
-                      "key": "pagina",
-                      "value": "1",
-                      "description": "Número de página, empieza en 1"
-                    },
-                    {
-                      "key": "tamano",
-                      "value": "20",
-                      "description": "Cantidad de elementos por página"
-                    }
-                  ]
-                },
-                "description": "Listar solicitudes con paginación\n\nEl coordinador de titulación revisa las solicitudes del período y las filtra por estado (HU-05).\nUn miembro del tribunal recibe solo los expedientes que tiene asignados (HU-07), y un estudiante,\nsolo las suyas (HU-04). El filtro por rol lo aplica el servicio con el rol del JWT.\n"
-              },
-              "status": "Internal Server Error",
-              "code": 500,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"codigo\": \"ERROR_INTERNO\",\n  \"mensaje\": \"Ocurrió un error inesperado. Intente de nuevo en unos minutos\",\n  \"estado\": 500,\n  \"ruta\": \"/api/v1/solicitudes\",\n  \"fecha\": \"2026-12-02T10:20:00-05:00\",\n  \"detalles\": []\n}"
-            }
-          ]
-        },
-        {
-          "name": "GET /api/v1/solicitudes/{id}  (Consultar una solicitud por su identificador)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/api/v1/solicitudes/SOL-2026-014",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "solicitudes",
-                "SOL-2026-014"
-              ]
-            },
-            "description": "Consultar una solicitud por su identificador\n\nDevuelve el estado actual y la fecha de la última actualización (HU-04). Un estudiante solo puede\nconsultar sus propias solicitudes; si pide una ajena recibe 403.\n"
-          },
-          "response": [
-            {
-              "name": "200 La solicitud",
-              "originalRequest": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/solicitudes/SOL-2026-014",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "solicitudes",
-                    "SOL-2026-014"
-                  ]
-                },
-                "description": "Consultar una solicitud por su identificador\n\nDevuelve el estado actual y la fecha de la última actualización (HU-04). Un estudiante solo puede\nconsultar sus propias solicitudes; si pide una ajena recibe 403.\n"
-              },
-              "status": "OK",
-              "code": 200,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"id\": \"SOL-2026-014\",\n  \"periodo\": \"SPA-2026-2027\",\n  \"titulo\": \"Aplicación móvil para el control de asistencia con reconocimiento facial\",\n  \"estudiante\": {\n    \"nombre\": \"Ana Lucía Vera Mora\",\n    \"correo\": \"avera@uteq.edu.ec\"\n  },\n  \"tutor\": {\n    \"nombre\": \"Carlos Andrade Ruiz\",\n    \"correo\": \"candrade@uteq.edu.ec\"\n  },\n  \"estado\": \"EN_REVISION\",\n  \"informeCargado\": true,\n  \"reporteUrkundCargado\": true,\n  \"porcentajeUrkund\": 8.5,\n  \"fechaRegistro\": \"2026-12-02T09:30:00-05:00\",\n  \"fechaActualizacion\": \"2026-12-03T16:10:00-05:00\"\n}"
-            },
-            {
-              "name": "400 El identificador no tiene el formato SOL-AAAA-NNN",
-              "originalRequest": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/solicitudes/SOL-2026-014",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "solicitudes",
-                    "SOL-2026-014"
-                  ]
-                },
-                "description": "Consultar una solicitud por su identificador\n\nDevuelve el estado actual y la fecha de la última actualización (HU-04). Un estudiante solo puede\nconsultar sus propias solicitudes; si pide una ajena recibe 403.\n"
-              },
-              "status": "Bad Request",
-              "code": 400,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"codigo\": \"ID_INVALIDO\",\n  \"mensaje\": \"El identificador debe tener el formato SOL-AAAA-NNN\",\n  \"estado\": 400,\n  \"ruta\": \"/api/v1/solicitudes/14\",\n  \"fecha\": \"2026-12-02T10:20:00-05:00\",\n  \"detalles\": [\n    {\n      \"campo\": \"id\",\n      \"problema\": \"14 no cumple el formato SOL-AAAA-NNN\"\n    }\n  ]\n}"
-            },
-            {
-              "name": "401 Falta el JWT, está vencido o su firma no es válida",
-              "originalRequest": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/solicitudes/SOL-2026-014",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "solicitudes",
-                    "SOL-2026-014"
-                  ]
-                },
-                "description": "Consultar una solicitud por su identificador\n\nDevuelve el estado actual y la fecha de la última actualización (HU-04). Un estudiante solo puede\nconsultar sus propias solicitudes; si pide una ajena recibe 403.\n"
-              },
-              "status": "Unauthorized",
-              "code": 401,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"codigo\": \"NO_AUTENTICADO\",\n  \"mensaje\": \"Inicie sesión para continuar\",\n  \"estado\": 401,\n  \"ruta\": \"/api/v1/solicitudes\",\n  \"fecha\": \"2026-12-02T10:20:00-05:00\",\n  \"detalles\": []\n}"
-            },
-            {
-              "name": "403 El JWT es válido, pero el rol o el usuario no puede hacer esta operación",
-              "originalRequest": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/solicitudes/SOL-2026-014",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "solicitudes",
-                    "SOL-2026-014"
-                  ]
-                },
-                "description": "Consultar una solicitud por su identificador\n\nDevuelve el estado actual y la fecha de la última actualización (HU-04). Un estudiante solo puede\nconsultar sus propias solicitudes; si pide una ajena recibe 403.\n"
-              },
-              "status": "Forbidden",
-              "code": 403,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"codigo\": \"SIN_PERMISO\",\n  \"mensaje\": \"No tiene permiso para ver esta solicitud\",\n  \"estado\": 403,\n  \"ruta\": \"/api/v1/solicitudes/SOL-2026-015\",\n  \"fecha\": \"2026-12-02T10:20:00-05:00\",\n  \"detalles\": []\n}"
-            },
-            {
-              "name": "404 No existe una solicitud con ese identificador",
-              "originalRequest": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/solicitudes/SOL-2026-014",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "solicitudes",
-                    "SOL-2026-014"
-                  ]
-                },
-                "description": "Consultar una solicitud por su identificador\n\nDevuelve el estado actual y la fecha de la última actualización (HU-04). Un estudiante solo puede\nconsultar sus propias solicitudes; si pide una ajena recibe 403.\n"
-              },
-              "status": "Not Found",
-              "code": 404,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"codigo\": \"SOLICITUD_NO_ENCONTRADA\",\n  \"mensaje\": \"No existe la solicitud SOL-2026-099\",\n  \"estado\": 404,\n  \"ruta\": \"/api/v1/solicitudes/SOL-2026-099\",\n  \"fecha\": \"2026-12-02T10:20:00-05:00\",\n  \"detalles\": []\n}"
-            },
-            {
-              "name": "500 Error inesperado del servidor",
-              "originalRequest": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/solicitudes/SOL-2026-014",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "solicitudes",
-                    "SOL-2026-014"
-                  ]
-                },
-                "description": "Consultar una solicitud por su identificador\n\nDevuelve el estado actual y la fecha de la última actualización (HU-04). Un estudiante solo puede\nconsultar sus propias solicitudes; si pide una ajena recibe 403.\n"
-              },
-              "status": "Internal Server Error",
-              "code": 500,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"codigo\": \"ERROR_INTERNO\",\n  \"mensaje\": \"Ocurrió un error inesperado. Intente de nuevo en unos minutos\",\n  \"estado\": 500,\n  \"ruta\": \"/api/v1/solicitudes\",\n  \"fecha\": \"2026-12-02T10:20:00-05:00\",\n  \"detalles\": []\n}"
-            }
-          ]
-        }
-      ],
-      "description": "Solicitud de pre-sustentación y su estado"
-    },
-    {
-      "name": "Informes",
-      "item": [
-        {
-          "name": "POST /api/v1/solicitudes/{id}/informes  (Subir una versión del informe en PDF)",
-          "request": {
-            "method": "POST",
-            "header": [],
-            "body": {
-              "mode": "formdata",
-              "formdata": [
-                {
-                  "key": "archivo",
-                  "type": "file",
-                  "description": "Informe en PDF de hasta 20 MB",
-                  "value": null
-                },
-                {
-                  "key": "observacionesAtendidas",
-                  "type": "text",
-                  "value": "Se corrigió la metodología según la observación del tribunal",
-                  "description": "Qué observaciones corrige esta versión (solo en correcciones, HU-10)"
-                }
-              ]
-            },
-            "url": {
-              "raw": "{{baseUrl}}/api/v1/solicitudes/SOL-2026-014/informes",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "solicitudes",
-                "SOL-2026-014",
-                "informes"
-              ]
-            },
-            "description": "Subir una versión del informe en PDF\n\nEl estudiante sube su informe (HU-02) o una corrección (HU-10). Cada subida crea una versión nueva\ny nunca borra la anterior. Solo se acepta PDF de hasta 20 MB. La entrega se confirma cuando el\narchivo quedó guardado en MinIO.\n"
-          },
-          "response": [
-            {
-              "name": "201 Versión del informe guardada",
-              "originalRequest": {
-                "method": "POST",
-                "header": [],
-                "body": {
-                  "mode": "formdata",
-                  "formdata": [
-                    {
-                      "key": "archivo",
-                      "type": "file",
-                      "description": "Informe en PDF de hasta 20 MB",
-                      "src": []
-                    },
-                    {
-                      "key": "observacionesAtendidas",
-                      "type": "text",
-                      "value": "Se corrigió la metodología según la observación del tribunal",
-                      "description": "Qué observaciones corrige esta versión (solo en correcciones, HU-10)"
-                    }
-                  ]
-                },
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/solicitudes/SOL-2026-014/informes",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "solicitudes",
-                    "SOL-2026-014",
-                    "informes"
-                  ]
-                },
-                "description": "Subir una versión del informe en PDF\n\nEl estudiante sube su informe (HU-02) o una corrección (HU-10). Cada subida crea una versión nueva\ny nunca borra la anterior. Solo se acepta PDF de hasta 20 MB. La entrega se confirma cuando el\narchivo quedó guardado en MinIO.\n"
-              },
-              "status": "Created",
-              "code": 201,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"version\": 2,\n  \"nombreArchivo\": \"informe-vera-mora-v2.pdf\",\n  \"tamanoBytes\": 4718592,\n  \"observacionesAtendidas\": \"Se corrigió la metodología según la observación del tribunal\",\n  \"fechaCarga\": \"2026-12-04T18:45:00-05:00\",\n  \"urlDescarga\": \"/api/v1/solicitudes/SOL-2026-014/informes/2/archivo\"\n}"
-            },
-            {
-              "name": "400 El archivo no es un PDF o supera los 20 MB",
-              "originalRequest": {
-                "method": "POST",
-                "header": [],
-                "body": {
-                  "mode": "formdata",
-                  "formdata": [
-                    {
-                      "key": "archivo",
-                      "type": "file",
-                      "description": "Informe en PDF de hasta 20 MB",
-                      "src": []
-                    },
-                    {
-                      "key": "observacionesAtendidas",
-                      "type": "text",
-                      "value": "Se corrigió la metodología según la observación del tribunal",
-                      "description": "Qué observaciones corrige esta versión (solo en correcciones, HU-10)"
-                    }
-                  ]
-                },
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/solicitudes/SOL-2026-014/informes",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "solicitudes",
-                    "SOL-2026-014",
-                    "informes"
-                  ]
-                },
-                "description": "Subir una versión del informe en PDF\n\nEl estudiante sube su informe (HU-02) o una corrección (HU-10). Cada subida crea una versión nueva\ny nunca borra la anterior. Solo se acepta PDF de hasta 20 MB. La entrega se confirma cuando el\narchivo quedó guardado en MinIO.\n"
-              },
-              "status": "Bad Request",
-              "code": 400,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"codigo\": \"ARCHIVO_INVALIDO\",\n  \"mensaje\": \"El informe debe ser un PDF de hasta 20 MB\",\n  \"estado\": 400,\n  \"ruta\": \"/api/v1/solicitudes/SOL-2026-014/informes\",\n  \"fecha\": \"2026-12-04T18:45:00-05:00\",\n  \"detalles\": [\n    {\n      \"campo\": \"archivo\",\n      \"problema\": \"el archivo pesa 24 MB\"\n    }\n  ]\n}"
-            },
-            {
-              "name": "401 Falta el JWT, está vencido o su firma no es válida",
-              "originalRequest": {
-                "method": "POST",
-                "header": [],
-                "body": {
-                  "mode": "formdata",
-                  "formdata": [
-                    {
-                      "key": "archivo",
-                      "type": "file",
-                      "description": "Informe en PDF de hasta 20 MB",
-                      "src": []
-                    },
-                    {
-                      "key": "observacionesAtendidas",
-                      "type": "text",
-                      "value": "Se corrigió la metodología según la observación del tribunal",
-                      "description": "Qué observaciones corrige esta versión (solo en correcciones, HU-10)"
-                    }
-                  ]
-                },
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/solicitudes/SOL-2026-014/informes",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "solicitudes",
-                    "SOL-2026-014",
-                    "informes"
-                  ]
-                },
-                "description": "Subir una versión del informe en PDF\n\nEl estudiante sube su informe (HU-02) o una corrección (HU-10). Cada subida crea una versión nueva\ny nunca borra la anterior. Solo se acepta PDF de hasta 20 MB. La entrega se confirma cuando el\narchivo quedó guardado en MinIO.\n"
-              },
-              "status": "Unauthorized",
-              "code": 401,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"codigo\": \"NO_AUTENTICADO\",\n  \"mensaje\": \"Inicie sesión para continuar\",\n  \"estado\": 401,\n  \"ruta\": \"/api/v1/solicitudes\",\n  \"fecha\": \"2026-12-02T10:20:00-05:00\",\n  \"detalles\": []\n}"
-            },
-            {
-              "name": "404 No existe una solicitud con ese identificador",
-              "originalRequest": {
-                "method": "POST",
-                "header": [],
-                "body": {
-                  "mode": "formdata",
-                  "formdata": [
-                    {
-                      "key": "archivo",
-                      "type": "file",
-                      "description": "Informe en PDF de hasta 20 MB",
-                      "src": []
-                    },
-                    {
-                      "key": "observacionesAtendidas",
-                      "type": "text",
-                      "value": "Se corrigió la metodología según la observación del tribunal",
-                      "description": "Qué observaciones corrige esta versión (solo en correcciones, HU-10)"
-                    }
-                  ]
-                },
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/solicitudes/SOL-2026-014/informes",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "solicitudes",
-                    "SOL-2026-014",
-                    "informes"
-                  ]
-                },
-                "description": "Subir una versión del informe en PDF\n\nEl estudiante sube su informe (HU-02) o una corrección (HU-10). Cada subida crea una versión nueva\ny nunca borra la anterior. Solo se acepta PDF de hasta 20 MB. La entrega se confirma cuando el\narchivo quedó guardado en MinIO.\n"
-              },
-              "status": "Not Found",
-              "code": 404,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"codigo\": \"SOLICITUD_NO_ENCONTRADA\",\n  \"mensaje\": \"No existe la solicitud SOL-2026-099\",\n  \"estado\": 404,\n  \"ruta\": \"/api/v1/solicitudes/SOL-2026-099\",\n  \"fecha\": \"2026-12-02T10:20:00-05:00\",\n  \"detalles\": []\n}"
-            },
-            {
-              "name": "500 Error inesperado del servidor",
-              "originalRequest": {
-                "method": "POST",
-                "header": [],
-                "body": {
-                  "mode": "formdata",
-                  "formdata": [
-                    {
-                      "key": "archivo",
-                      "type": "file",
-                      "description": "Informe en PDF de hasta 20 MB",
-                      "src": []
-                    },
-                    {
-                      "key": "observacionesAtendidas",
-                      "type": "text",
-                      "value": "Se corrigió la metodología según la observación del tribunal",
-                      "description": "Qué observaciones corrige esta versión (solo en correcciones, HU-10)"
-                    }
-                  ]
-                },
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/solicitudes/SOL-2026-014/informes",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "solicitudes",
-                    "SOL-2026-014",
-                    "informes"
-                  ]
-                },
-                "description": "Subir una versión del informe en PDF\n\nEl estudiante sube su informe (HU-02) o una corrección (HU-10). Cada subida crea una versión nueva\ny nunca borra la anterior. Solo se acepta PDF de hasta 20 MB. La entrega se confirma cuando el\narchivo quedó guardado en MinIO.\n"
-              },
-              "status": "Internal Server Error",
-              "code": 500,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"codigo\": \"ERROR_INTERNO\",\n  \"mensaje\": \"Ocurrió un error inesperado. Intente de nuevo en unos minutos\",\n  \"estado\": 500,\n  \"ruta\": \"/api/v1/solicitudes\",\n  \"fecha\": \"2026-12-02T10:20:00-05:00\",\n  \"detalles\": []\n}"
-            }
-          ]
-        },
-        {
-          "name": "GET /api/v1/solicitudes/{id}/informes  (Listar las versiones del informe)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/api/v1/solicitudes/SOL-2026-014/informes?pagina=1&tamano=20",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "solicitudes",
-                "SOL-2026-014",
-                "informes"
-              ],
-              "query": [
-                {
-                  "key": "pagina",
-                  "value": "1",
-                  "description": "Número de página, empieza en 1"
-                },
-                {
-                  "key": "tamano",
-                  "value": "20",
-                  "description": "Cantidad de elementos por página"
-                }
-              ]
-            },
-            "description": "Listar las versiones del informe\n\nEl tribunal revisa y descarga las versiones del informe de un expediente asignado (HU-07). La\nversión más reciente aparece primero.\n"
-          },
-          "response": [
-            {
-              "name": "200 Una página de versiones del informe",
-              "originalRequest": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/solicitudes/SOL-2026-014/informes?pagina=1&tamano=20",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "solicitudes",
-                    "SOL-2026-014",
-                    "informes"
-                  ],
-                  "query": [
-                    {
-                      "key": "pagina",
-                      "value": "1",
-                      "description": "Número de página, empieza en 1"
-                    },
-                    {
-                      "key": "tamano",
-                      "value": "20",
-                      "description": "Cantidad de elementos por página"
-                    }
-                  ]
-                },
-                "description": "Listar las versiones del informe\n\nEl tribunal revisa y descarga las versiones del informe de un expediente asignado (HU-07). La\nversión más reciente aparece primero.\n"
-              },
-              "status": "OK",
-              "code": 200,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"contenido\": [\n    {\n      \"version\": 2,\n      \"nombreArchivo\": \"informe-vera-mora-v2.pdf\",\n      \"tamanoBytes\": 4718592,\n      \"observacionesAtendidas\": \"Se corrigió la metodología según la observación del tribunal\",\n      \"fechaCarga\": \"2026-12-04T18:45:00-05:00\",\n      \"urlDescarga\": \"/api/v1/solicitudes/SOL-2026-014/informes/2/archivo\"\n    },\n    {\n      \"version\": 1,\n      \"nombreArchivo\": \"informe-vera-mora.pdf\",\n      \"tamanoBytes\": 4194304,\n      \"observacionesAtendidas\": null,\n      \"fechaCarga\": \"2026-12-02T10:15:00-05:00\",\n      \"urlDescarga\": \"/api/v1/solicitudes/SOL-2026-014/informes/1/archivo\"\n    }\n  ],\n  \"pagina\": 1,\n  \"tamano\": 20,\n  \"totalElementos\": 2,\n  \"totalPaginas\": 1\n}"
-            },
-            {
-              "name": "400 El identificador no tiene el formato SOL-AAAA-NNN",
-              "originalRequest": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/solicitudes/SOL-2026-014/informes?pagina=1&tamano=20",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "solicitudes",
-                    "SOL-2026-014",
-                    "informes"
-                  ],
-                  "query": [
-                    {
-                      "key": "pagina",
-                      "value": "1",
-                      "description": "Número de página, empieza en 1"
-                    },
-                    {
-                      "key": "tamano",
-                      "value": "20",
-                      "description": "Cantidad de elementos por página"
-                    }
-                  ]
-                },
-                "description": "Listar las versiones del informe\n\nEl tribunal revisa y descarga las versiones del informe de un expediente asignado (HU-07). La\nversión más reciente aparece primero.\n"
-              },
-              "status": "Bad Request",
-              "code": 400,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"codigo\": \"ID_INVALIDO\",\n  \"mensaje\": \"El identificador debe tener el formato SOL-AAAA-NNN\",\n  \"estado\": 400,\n  \"ruta\": \"/api/v1/solicitudes/14\",\n  \"fecha\": \"2026-12-02T10:20:00-05:00\",\n  \"detalles\": [\n    {\n      \"campo\": \"id\",\n      \"problema\": \"14 no cumple el formato SOL-AAAA-NNN\"\n    }\n  ]\n}"
-            },
-            {
-              "name": "401 Falta el JWT, está vencido o su firma no es válida",
-              "originalRequest": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/solicitudes/SOL-2026-014/informes?pagina=1&tamano=20",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "solicitudes",
-                    "SOL-2026-014",
-                    "informes"
-                  ],
-                  "query": [
-                    {
-                      "key": "pagina",
-                      "value": "1",
-                      "description": "Número de página, empieza en 1"
-                    },
-                    {
-                      "key": "tamano",
-                      "value": "20",
-                      "description": "Cantidad de elementos por página"
-                    }
-                  ]
-                },
-                "description": "Listar las versiones del informe\n\nEl tribunal revisa y descarga las versiones del informe de un expediente asignado (HU-07). La\nversión más reciente aparece primero.\n"
-              },
-              "status": "Unauthorized",
-              "code": 401,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"codigo\": \"NO_AUTENTICADO\",\n  \"mensaje\": \"Inicie sesión para continuar\",\n  \"estado\": 401,\n  \"ruta\": \"/api/v1/solicitudes\",\n  \"fecha\": \"2026-12-02T10:20:00-05:00\",\n  \"detalles\": []\n}"
-            },
-            {
-              "name": "404 No existe una solicitud con ese identificador",
-              "originalRequest": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/solicitudes/SOL-2026-014/informes?pagina=1&tamano=20",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "solicitudes",
-                    "SOL-2026-014",
-                    "informes"
-                  ],
-                  "query": [
-                    {
-                      "key": "pagina",
-                      "value": "1",
-                      "description": "Número de página, empieza en 1"
-                    },
-                    {
-                      "key": "tamano",
-                      "value": "20",
-                      "description": "Cantidad de elementos por página"
-                    }
-                  ]
-                },
-                "description": "Listar las versiones del informe\n\nEl tribunal revisa y descarga las versiones del informe de un expediente asignado (HU-07). La\nversión más reciente aparece primero.\n"
-              },
-              "status": "Not Found",
-              "code": 404,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"codigo\": \"SOLICITUD_NO_ENCONTRADA\",\n  \"mensaje\": \"No existe la solicitud SOL-2026-099\",\n  \"estado\": 404,\n  \"ruta\": \"/api/v1/solicitudes/SOL-2026-099\",\n  \"fecha\": \"2026-12-02T10:20:00-05:00\",\n  \"detalles\": []\n}"
-            },
-            {
-              "name": "500 Error inesperado del servidor",
-              "originalRequest": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/solicitudes/SOL-2026-014/informes?pagina=1&tamano=20",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "solicitudes",
-                    "SOL-2026-014",
-                    "informes"
-                  ],
-                  "query": [
-                    {
-                      "key": "pagina",
-                      "value": "1",
-                      "description": "Número de página, empieza en 1"
-                    },
-                    {
-                      "key": "tamano",
-                      "value": "20",
-                      "description": "Cantidad de elementos por página"
-                    }
-                  ]
-                },
-                "description": "Listar las versiones del informe\n\nEl tribunal revisa y descarga las versiones del informe de un expediente asignado (HU-07). La\nversión más reciente aparece primero.\n"
-              },
-              "status": "Internal Server Error",
-              "code": 500,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"codigo\": \"ERROR_INTERNO\",\n  \"mensaje\": \"Ocurrió un error inesperado. Intente de nuevo en unos minutos\",\n  \"estado\": 500,\n  \"ruta\": \"/api/v1/solicitudes\",\n  \"fecha\": \"2026-12-02T10:20:00-05:00\",\n  \"detalles\": []\n}"
-            }
-          ]
-        }
-      ],
-      "description": "Versiones del informe en PDF"
-    },
-    {
-      "name": "Reporte de URKUND",
-      "item": [
-        {
-          "name": "PUT /api/v1/solicitudes/{id}/reporte-urkund  (Registrar o reemplazar el reporte de URKUND)",
-          "request": {
-            "method": "PUT",
-            "header": [],
-            "body": {
-              "mode": "formdata",
-              "formdata": [
-                {
-                  "key": "porcentaje",
-                  "type": "text",
-                  "value": "8.5",
-                  "description": "Porcentaje de similitud que muestra URKUND"
-                },
-                {
-                  "key": "reporte",
-                  "type": "file",
-                  "description": "PDF del reporte de URKUND",
-                  "value": null
-                }
-              ]
-            },
-            "url": {
-              "raw": "{{baseUrl}}/api/v1/solicitudes/SOL-2026-014/reporte-urkund",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "solicitudes",
-                "SOL-2026-014",
-                "reporte-urkund"
-              ]
-            },
-            "description": "Registrar o reemplazar el reporte de URKUND\n\nEl director registra el porcentaje de similitud y adjunta el PDF del reporte (HU-03). Cada\nexpediente tiene un solo reporte vigente, por eso se usa PUT: si se envía otra vez, reemplaza al\nanterior. Si el porcentaje supera el 20 %, la respuesta lo marca en `superaUmbral`.\n"
-          },
-          "response": [
-            {
-              "name": "200 Reporte registrado",
-              "originalRequest": {
-                "method": "PUT",
-                "header": [],
-                "body": {
-                  "mode": "formdata",
-                  "formdata": [
-                    {
-                      "key": "porcentaje",
-                      "type": "text",
-                      "value": "8.5",
-                      "description": "Porcentaje de similitud que muestra URKUND"
-                    },
-                    {
-                      "key": "reporte",
-                      "type": "file",
-                      "description": "PDF del reporte de URKUND",
-                      "src": []
-                    }
-                  ]
-                },
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/solicitudes/SOL-2026-014/reporte-urkund",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "solicitudes",
-                    "SOL-2026-014",
-                    "reporte-urkund"
-                  ]
-                },
-                "description": "Registrar o reemplazar el reporte de URKUND\n\nEl director registra el porcentaje de similitud y adjunta el PDF del reporte (HU-03). Cada\nexpediente tiene un solo reporte vigente, por eso se usa PUT: si se envía otra vez, reemplaza al\nanterior. Si el porcentaje supera el 20 %, la respuesta lo marca en `superaUmbral`.\n"
-              },
-              "status": "OK",
-              "code": 200,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"porcentaje\": 8.5,\n  \"superaUmbral\": false,\n  \"nombreArchivo\": \"urkund-vera-mora.pdf\",\n  \"registradoPor\": \"candrade@uteq.edu.ec\",\n  \"fechaRegistro\": \"2026-12-03T16:10:00-05:00\"\n}"
-            },
-            {
-              "name": "400 El porcentaje está fuera de rango o falta el PDF del reporte",
-              "originalRequest": {
-                "method": "PUT",
-                "header": [],
-                "body": {
-                  "mode": "formdata",
-                  "formdata": [
-                    {
-                      "key": "porcentaje",
-                      "type": "text",
-                      "value": "8.5",
-                      "description": "Porcentaje de similitud que muestra URKUND"
-                    },
-                    {
-                      "key": "reporte",
-                      "type": "file",
-                      "description": "PDF del reporte de URKUND",
-                      "src": []
-                    }
-                  ]
-                },
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/solicitudes/SOL-2026-014/reporte-urkund",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "solicitudes",
-                    "SOL-2026-014",
-                    "reporte-urkund"
-                  ]
-                },
-                "description": "Registrar o reemplazar el reporte de URKUND\n\nEl director registra el porcentaje de similitud y adjunta el PDF del reporte (HU-03). Cada\nexpediente tiene un solo reporte vigente, por eso se usa PUT: si se envía otra vez, reemplaza al\nanterior. Si el porcentaje supera el 20 %, la respuesta lo marca en `superaUmbral`.\n"
-              },
-              "status": "Bad Request",
-              "code": 400,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"codigo\": \"REPORTE_INVALIDO\",\n  \"mensaje\": \"El porcentaje de similitud debe estar entre 0 y 100\",\n  \"estado\": 400,\n  \"ruta\": \"/api/v1/solicitudes/SOL-2026-014/reporte-urkund\",\n  \"fecha\": \"2026-12-03T16:10:00-05:00\",\n  \"detalles\": [\n    {\n      \"campo\": \"porcentaje\",\n      \"problema\": \"120 no está entre 0 y 100\"\n    }\n  ]\n}"
-            },
-            {
-              "name": "401 Falta el JWT, está vencido o su firma no es válida",
-              "originalRequest": {
-                "method": "PUT",
-                "header": [],
-                "body": {
-                  "mode": "formdata",
-                  "formdata": [
-                    {
-                      "key": "porcentaje",
-                      "type": "text",
-                      "value": "8.5",
-                      "description": "Porcentaje de similitud que muestra URKUND"
-                    },
-                    {
-                      "key": "reporte",
-                      "type": "file",
-                      "description": "PDF del reporte de URKUND",
-                      "src": []
-                    }
-                  ]
-                },
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/solicitudes/SOL-2026-014/reporte-urkund",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "solicitudes",
-                    "SOL-2026-014",
-                    "reporte-urkund"
-                  ]
-                },
-                "description": "Registrar o reemplazar el reporte de URKUND\n\nEl director registra el porcentaje de similitud y adjunta el PDF del reporte (HU-03). Cada\nexpediente tiene un solo reporte vigente, por eso se usa PUT: si se envía otra vez, reemplaza al\nanterior. Si el porcentaje supera el 20 %, la respuesta lo marca en `superaUmbral`.\n"
-              },
-              "status": "Unauthorized",
-              "code": 401,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"codigo\": \"NO_AUTENTICADO\",\n  \"mensaje\": \"Inicie sesión para continuar\",\n  \"estado\": 401,\n  \"ruta\": \"/api/v1/solicitudes\",\n  \"fecha\": \"2026-12-02T10:20:00-05:00\",\n  \"detalles\": []\n}"
-            },
-            {
-              "name": "403 El JWT es válido, pero el rol o el usuario no puede hacer esta operación",
-              "originalRequest": {
-                "method": "PUT",
-                "header": [],
-                "body": {
-                  "mode": "formdata",
-                  "formdata": [
-                    {
-                      "key": "porcentaje",
-                      "type": "text",
-                      "value": "8.5",
-                      "description": "Porcentaje de similitud que muestra URKUND"
-                    },
-                    {
-                      "key": "reporte",
-                      "type": "file",
-                      "description": "PDF del reporte de URKUND",
-                      "src": []
-                    }
-                  ]
-                },
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/solicitudes/SOL-2026-014/reporte-urkund",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "solicitudes",
-                    "SOL-2026-014",
-                    "reporte-urkund"
-                  ]
-                },
-                "description": "Registrar o reemplazar el reporte de URKUND\n\nEl director registra el porcentaje de similitud y adjunta el PDF del reporte (HU-03). Cada\nexpediente tiene un solo reporte vigente, por eso se usa PUT: si se envía otra vez, reemplaza al\nanterior. Si el porcentaje supera el 20 %, la respuesta lo marca en `superaUmbral`.\n"
-              },
-              "status": "Forbidden",
-              "code": 403,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"codigo\": \"SIN_PERMISO\",\n  \"mensaje\": \"No tiene permiso para ver esta solicitud\",\n  \"estado\": 403,\n  \"ruta\": \"/api/v1/solicitudes/SOL-2026-015\",\n  \"fecha\": \"2026-12-02T10:20:00-05:00\",\n  \"detalles\": []\n}"
-            },
-            {
-              "name": "404 No existe una solicitud con ese identificador",
-              "originalRequest": {
-                "method": "PUT",
-                "header": [],
-                "body": {
-                  "mode": "formdata",
-                  "formdata": [
-                    {
-                      "key": "porcentaje",
-                      "type": "text",
-                      "value": "8.5",
-                      "description": "Porcentaje de similitud que muestra URKUND"
-                    },
-                    {
-                      "key": "reporte",
-                      "type": "file",
-                      "description": "PDF del reporte de URKUND",
-                      "src": []
-                    }
-                  ]
-                },
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/solicitudes/SOL-2026-014/reporte-urkund",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "solicitudes",
-                    "SOL-2026-014",
-                    "reporte-urkund"
-                  ]
-                },
-                "description": "Registrar o reemplazar el reporte de URKUND\n\nEl director registra el porcentaje de similitud y adjunta el PDF del reporte (HU-03). Cada\nexpediente tiene un solo reporte vigente, por eso se usa PUT: si se envía otra vez, reemplaza al\nanterior. Si el porcentaje supera el 20 %, la respuesta lo marca en `superaUmbral`.\n"
-              },
-              "status": "Not Found",
-              "code": 404,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"codigo\": \"SOLICITUD_NO_ENCONTRADA\",\n  \"mensaje\": \"No existe la solicitud SOL-2026-099\",\n  \"estado\": 404,\n  \"ruta\": \"/api/v1/solicitudes/SOL-2026-099\",\n  \"fecha\": \"2026-12-02T10:20:00-05:00\",\n  \"detalles\": []\n}"
-            },
-            {
-              "name": "500 Error inesperado del servidor",
-              "originalRequest": {
-                "method": "PUT",
-                "header": [],
-                "body": {
-                  "mode": "formdata",
-                  "formdata": [
-                    {
-                      "key": "porcentaje",
-                      "type": "text",
-                      "value": "8.5",
-                      "description": "Porcentaje de similitud que muestra URKUND"
-                    },
-                    {
-                      "key": "reporte",
-                      "type": "file",
-                      "description": "PDF del reporte de URKUND",
-                      "src": []
-                    }
-                  ]
-                },
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/solicitudes/SOL-2026-014/reporte-urkund",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "solicitudes",
-                    "SOL-2026-014",
-                    "reporte-urkund"
-                  ]
-                },
-                "description": "Registrar o reemplazar el reporte de URKUND\n\nEl director registra el porcentaje de similitud y adjunta el PDF del reporte (HU-03). Cada\nexpediente tiene un solo reporte vigente, por eso se usa PUT: si se envía otra vez, reemplaza al\nanterior. Si el porcentaje supera el 20 %, la respuesta lo marca en `superaUmbral`.\n"
-              },
-              "status": "Internal Server Error",
-              "code": 500,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"codigo\": \"ERROR_INTERNO\",\n  \"mensaje\": \"Ocurrió un error inesperado. Intente de nuevo en unos minutos\",\n  \"estado\": 500,\n  \"ruta\": \"/api/v1/solicitudes\",\n  \"fecha\": \"2026-12-02T10:20:00-05:00\",\n  \"detalles\": []\n}"
-            }
-          ]
-        }
-      ],
-      "description": "Reporte de similitud y su porcentaje"
-    }
-  ],
-  "auth": {
-    "type": "bearer",
-    "bearer": [
-      {
-        "key": "token",
-        "value": "{{token}}",
-        "type": "string"
-      }
-    ]
-  }
+	"info": {
+		"_postman_id": "3f08672a-66fc-4e24-8204-165376179d21",
+		"name": "API de Solicitudes y documentos v1.0.0",
+		"description": "Colección del contrato docs/api/openapi.yaml. Usa las variables de entorno {{baseUrl}} y {{token}} del entorno «PFC BBM local».",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "51932016",
+		"_collection_link": "https://go.postman.co/collection/51932016-3f08672a-66fc-4e24-8204-165376179d21?source=collection_link"
+	},
+	"item": [
+		{
+			"name": "Solicitudes",
+			"item": [
+				{
+					"name": "POST /api/v1/solicitudes  (Registrar una solicitud de pre-sustentación)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"periodo\": \"SPA-2026-2027\",\n  \"titulo\": \"Aplicación móvil para el control de asistencia con reconocimiento facial\",\n  \"tutorCorreo\": \"candrade@uteq.edu.ec\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/solicitudes",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"solicitudes"
+							]
+						},
+						"description": "Registrar una solicitud de pre-sustentación\n\nEl estudiante autenticado registra su solicitud (HU-01). El servicio toma el estudiante del JWT,\nle asigna un identificador y la deja en estado ENVIADA.\n",
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{tokenEstudiante}}",
+									"type": "string"
+								}
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "201 Solicitud registrada",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"periodo\": \"SPA-2026-2027\",\n  \"titulo\": \"Aplicación móvil para el control de asistencia con reconocimiento facial\",\n  \"tutorCorreo\": \"candrade@uteq.edu.ec\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/solicitudes",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"solicitudes"
+									]
+								},
+								"description": "Registrar una solicitud de pre-sustentación\n\nEl estudiante autenticado registra su solicitud (HU-01). El servicio toma el estudiante del JWT,\nle asigna un identificador y la deja en estado ENVIADA.\n"
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"id\": \"SOL-2026-014\",\n  \"periodo\": \"SPA-2026-2027\",\n  \"titulo\": \"Aplicación móvil para el control de asistencia con reconocimiento facial\",\n  \"estudiante\": {\n    \"nombre\": \"Ana Lucía Vera Mora\",\n    \"correo\": \"avera@uteq.edu.ec\"\n  },\n  \"tutor\": {\n    \"nombre\": \"Carlos Andrade Ruiz\",\n    \"correo\": \"candrade@uteq.edu.ec\"\n  },\n  \"estado\": \"ENVIADA\",\n  \"informeCargado\": false,\n  \"reporteUrkundCargado\": false,\n  \"porcentajeUrkund\": null,\n  \"fechaRegistro\": \"2026-12-02T09:30:00-05:00\",\n  \"fechaActualizacion\": \"2026-12-02T09:30:00-05:00\"\n}"
+						},
+						{
+							"name": "400 Faltan datos o tienen un formato incorrecto",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"periodo\": \"SPA-2026-2027\",\n  \"titulo\": \"Aplicación móvil para el control de asistencia con reconocimiento facial\",\n  \"tutorCorreo\": \"candrade@uteq.edu.ec\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/solicitudes",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"solicitudes"
+									]
+								},
+								"description": "Registrar una solicitud de pre-sustentación\n\nEl estudiante autenticado registra su solicitud (HU-01). El servicio toma el estudiante del JWT,\nle asigna un identificador y la deja en estado ENVIADA.\n"
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"codigo\": \"SOLICITUD_INVALIDA\",\n  \"mensaje\": \"La solicitud tiene datos incompletos\",\n  \"estado\": 400,\n  \"ruta\": \"/api/v1/solicitudes\",\n  \"fecha\": \"2026-12-02T09:30:00-05:00\",\n  \"detalles\": [\n    {\n      \"campo\": \"titulo\",\n      \"problema\": \"debe tener al menos 10 caracteres\"\n    },\n    {\n      \"campo\": \"tutorCorreo\",\n      \"problema\": \"no es un correo válido\"\n    }\n  ]\n}"
+						},
+						{
+							"name": "401 Falta el JWT, está vencido o su firma no es válida",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"periodo\": \"SPA-2026-2027\",\n  \"titulo\": \"Aplicación móvil para el control de asistencia con reconocimiento facial\",\n  \"tutorCorreo\": \"candrade@uteq.edu.ec\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/solicitudes",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"solicitudes"
+									]
+								},
+								"description": "Registrar una solicitud de pre-sustentación\n\nEl estudiante autenticado registra su solicitud (HU-01). El servicio toma el estudiante del JWT,\nle asigna un identificador y la deja en estado ENVIADA.\n"
+							},
+							"status": "Unauthorized",
+							"code": 401,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"codigo\": \"NO_AUTENTICADO\",\n  \"mensaje\": \"Inicie sesión para continuar\",\n  \"estado\": 401,\n  \"ruta\": \"/api/v1/solicitudes\",\n  \"fecha\": \"2026-12-02T10:20:00-05:00\",\n  \"detalles\": []\n}"
+						},
+						{
+							"name": "404 El período o el tutor indicado no existe",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"periodo\": \"SPA-2026-2027\",\n  \"titulo\": \"Aplicación móvil para el control de asistencia con reconocimiento facial\",\n  \"tutorCorreo\": \"candrade@uteq.edu.ec\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/solicitudes",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"solicitudes"
+									]
+								},
+								"description": "Registrar una solicitud de pre-sustentación\n\nEl estudiante autenticado registra su solicitud (HU-01). El servicio toma el estudiante del JWT,\nle asigna un identificador y la deja en estado ENVIADA.\n"
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"codigo\": \"TUTOR_NO_ENCONTRADO\",\n  \"mensaje\": \"No existe un docente con el correo candrade@uteq.edu.ec\",\n  \"estado\": 404,\n  \"ruta\": \"/api/v1/solicitudes\",\n  \"fecha\": \"2026-12-02T09:30:00-05:00\",\n  \"detalles\": []\n}"
+						},
+						{
+							"name": "500 Error inesperado del servidor",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"periodo\": \"SPA-2026-2027\",\n  \"titulo\": \"Aplicación móvil para el control de asistencia con reconocimiento facial\",\n  \"tutorCorreo\": \"candrade@uteq.edu.ec\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/solicitudes",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"solicitudes"
+									]
+								},
+								"description": "Registrar una solicitud de pre-sustentación\n\nEl estudiante autenticado registra su solicitud (HU-01). El servicio toma el estudiante del JWT,\nle asigna un identificador y la deja en estado ENVIADA.\n"
+							},
+							"status": "Internal Server Error",
+							"code": 500,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"codigo\": \"ERROR_INTERNO\",\n  \"mensaje\": \"Ocurrió un error inesperado. Intente de nuevo en unos minutos\",\n  \"estado\": 500,\n  \"ruta\": \"/api/v1/solicitudes\",\n  \"fecha\": \"2026-12-02T10:20:00-05:00\",\n  \"detalles\": []\n}"
+						}
+					],
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Responde 201\", () => pm.response.to.have.status(201));",
+									"const cuerpo = pm.response.json();",
+									"pm.test(\"Tiene los campos de Solicitud\", () => pm.expect(cuerpo).to.have.all.keys([\"id\", \"periodo\", \"titulo\", \"estudiante\", \"tutor\", \"estado\", \"informeCargado\", \"reporteUrkundCargado\", \"porcentajeUrkund\", \"fechaRegistro\", \"fechaActualizacion\"]));",
+									"pm.test(\"El id cumple SOL-AAAA-NNN\", () => pm.expect(cuerpo.id).to.match(/^SOL-[0-9]{4}-[0-9]{3}$/));",
+									"pm.test(\"Queda ENVIADA\", () => pm.expect(cuerpo.estado).to.eql(\"ENVIADA\"));",
+									"pm.test(\"Trae Location\", () => pm.response.to.have.header(\"Location\", \"/api/v1/solicitudes/\" + cuerpo.id));",
+									"pm.collectionVariables.set(\"idSolicitud\", cuerpo.id);"
+								]
+							}
+						}
+					],
+					"id": "256fc0b2-5af6-47c4-9a1b-5a2d0c33e296"
+				},
+				{
+					"name": "GET /api/v1/solicitudes/{id}  (Consultar una solicitud por su identificador)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/solicitudes/{{idSolicitud}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"solicitudes",
+								"{{idSolicitud}}"
+							]
+						},
+						"description": "Consultar una solicitud por su identificador\n\nDevuelve el estado actual y la fecha de la última actualización (HU-04). Un estudiante solo puede\nconsultar sus propias solicitudes; si pide una ajena recibe 403.\n",
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{tokenEstudiante}}",
+									"type": "string"
+								}
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "200 La solicitud",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/solicitudes/SOL-2026-014",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"solicitudes",
+										"SOL-2026-014"
+									]
+								},
+								"description": "Consultar una solicitud por su identificador\n\nDevuelve el estado actual y la fecha de la última actualización (HU-04). Un estudiante solo puede\nconsultar sus propias solicitudes; si pide una ajena recibe 403.\n"
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"id\": \"SOL-2026-014\",\n  \"periodo\": \"SPA-2026-2027\",\n  \"titulo\": \"Aplicación móvil para el control de asistencia con reconocimiento facial\",\n  \"estudiante\": {\n    \"nombre\": \"Ana Lucía Vera Mora\",\n    \"correo\": \"avera@uteq.edu.ec\"\n  },\n  \"tutor\": {\n    \"nombre\": \"Carlos Andrade Ruiz\",\n    \"correo\": \"candrade@uteq.edu.ec\"\n  },\n  \"estado\": \"EN_REVISION\",\n  \"informeCargado\": true,\n  \"reporteUrkundCargado\": true,\n  \"porcentajeUrkund\": 8.5,\n  \"fechaRegistro\": \"2026-12-02T09:30:00-05:00\",\n  \"fechaActualizacion\": \"2026-12-03T16:10:00-05:00\"\n}"
+						},
+						{
+							"name": "400 El identificador no tiene el formato SOL-AAAA-NNN",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/solicitudes/SOL-2026-014",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"solicitudes",
+										"SOL-2026-014"
+									]
+								},
+								"description": "Consultar una solicitud por su identificador\n\nDevuelve el estado actual y la fecha de la última actualización (HU-04). Un estudiante solo puede\nconsultar sus propias solicitudes; si pide una ajena recibe 403.\n"
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"codigo\": \"ID_INVALIDO\",\n  \"mensaje\": \"El identificador debe tener el formato SOL-AAAA-NNN\",\n  \"estado\": 400,\n  \"ruta\": \"/api/v1/solicitudes/14\",\n  \"fecha\": \"2026-12-02T10:20:00-05:00\",\n  \"detalles\": [\n    {\n      \"campo\": \"id\",\n      \"problema\": \"14 no cumple el formato SOL-AAAA-NNN\"\n    }\n  ]\n}"
+						},
+						{
+							"name": "401 Falta el JWT, está vencido o su firma no es válida",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/solicitudes/SOL-2026-014",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"solicitudes",
+										"SOL-2026-014"
+									]
+								},
+								"description": "Consultar una solicitud por su identificador\n\nDevuelve el estado actual y la fecha de la última actualización (HU-04). Un estudiante solo puede\nconsultar sus propias solicitudes; si pide una ajena recibe 403.\n"
+							},
+							"status": "Unauthorized",
+							"code": 401,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"codigo\": \"NO_AUTENTICADO\",\n  \"mensaje\": \"Inicie sesión para continuar\",\n  \"estado\": 401,\n  \"ruta\": \"/api/v1/solicitudes\",\n  \"fecha\": \"2026-12-02T10:20:00-05:00\",\n  \"detalles\": []\n}"
+						},
+						{
+							"name": "403 El JWT es válido, pero el rol o el usuario no puede hacer esta operación",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/solicitudes/SOL-2026-014",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"solicitudes",
+										"SOL-2026-014"
+									]
+								},
+								"description": "Consultar una solicitud por su identificador\n\nDevuelve el estado actual y la fecha de la última actualización (HU-04). Un estudiante solo puede\nconsultar sus propias solicitudes; si pide una ajena recibe 403.\n"
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"codigo\": \"SIN_PERMISO\",\n  \"mensaje\": \"No tiene permiso para ver esta solicitud\",\n  \"estado\": 403,\n  \"ruta\": \"/api/v1/solicitudes/SOL-2026-015\",\n  \"fecha\": \"2026-12-02T10:20:00-05:00\",\n  \"detalles\": []\n}"
+						},
+						{
+							"name": "404 No existe una solicitud con ese identificador",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/solicitudes/SOL-2026-014",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"solicitudes",
+										"SOL-2026-014"
+									]
+								},
+								"description": "Consultar una solicitud por su identificador\n\nDevuelve el estado actual y la fecha de la última actualización (HU-04). Un estudiante solo puede\nconsultar sus propias solicitudes; si pide una ajena recibe 403.\n"
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"codigo\": \"SOLICITUD_NO_ENCONTRADA\",\n  \"mensaje\": \"No existe la solicitud SOL-2026-099\",\n  \"estado\": 404,\n  \"ruta\": \"/api/v1/solicitudes/SOL-2026-099\",\n  \"fecha\": \"2026-12-02T10:20:00-05:00\",\n  \"detalles\": []\n}"
+						},
+						{
+							"name": "500 Error inesperado del servidor",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/solicitudes/SOL-2026-014",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"solicitudes",
+										"SOL-2026-014"
+									]
+								},
+								"description": "Consultar una solicitud por su identificador\n\nDevuelve el estado actual y la fecha de la última actualización (HU-04). Un estudiante solo puede\nconsultar sus propias solicitudes; si pide una ajena recibe 403.\n"
+							},
+							"status": "Internal Server Error",
+							"code": 500,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"codigo\": \"ERROR_INTERNO\",\n  \"mensaje\": \"Ocurrió un error inesperado. Intente de nuevo en unos minutos\",\n  \"estado\": 500,\n  \"ruta\": \"/api/v1/solicitudes\",\n  \"fecha\": \"2026-12-02T10:20:00-05:00\",\n  \"detalles\": []\n}"
+						}
+					],
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Responde 200\", () => pm.response.to.have.status(200));",
+									"const cuerpo = pm.response.json();",
+									"pm.test(\"Tiene los campos de Solicitud\", () => pm.expect(cuerpo).to.have.all.keys([\"id\", \"periodo\", \"titulo\", \"estudiante\", \"tutor\", \"estado\", \"informeCargado\", \"reporteUrkundCargado\", \"porcentajeUrkund\", \"fechaRegistro\", \"fechaActualizacion\"]));",
+									"pm.test(\"Es la solicitud creada\", () => pm.expect(cuerpo.id).to.eql(pm.collectionVariables.get(\"idSolicitud\")));"
+								]
+							}
+						}
+					],
+					"id": "fb4b3af7-1e33-41a0-915a-110f27f1a247"
+				},
+				{
+					"name": "GET /api/v1/solicitudes  (Listar solicitudes con paginación)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/solicitudes?periodo=SPA-2026-2027&pagina=1&tamano=20",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"solicitudes"
+							],
+							"query": [
+								{
+									"key": "periodo",
+									"value": "SPA-2026-2027"
+								},
+								{
+									"key": "pagina",
+									"value": "1"
+								},
+								{
+									"key": "tamano",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Listar solicitudes con paginación\n\nEl coordinador de titulación revisa las solicitudes del período y las filtra por estado (HU-05).\nUn miembro del tribunal recibe solo los expedientes que tiene asignados (HU-07), y un estudiante,\nsolo las suyas (HU-04). El filtro por rol lo aplica el servicio con el rol del JWT.\n",
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{tokenCoordinador}}",
+									"type": "string"
+								}
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "200 Una página de solicitudes",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/solicitudes?periodo=SPA-2026-2027&pagina=1&tamano=20",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"solicitudes"
+									],
+									"query": [
+										{
+											"key": "periodo",
+											"value": "SPA-2026-2027",
+											"description": "Período académico"
+										},
+										{
+											"key": "estado",
+											"value": "",
+											"description": "Filtra por estado de la solicitud",
+											"disabled": true
+										},
+										{
+											"key": "pagina",
+											"value": "1",
+											"description": "Número de página, empieza en 1"
+										},
+										{
+											"key": "tamano",
+											"value": "20",
+											"description": "Cantidad de elementos por página"
+										}
+									]
+								},
+								"description": "Listar solicitudes con paginación\n\nEl coordinador de titulación revisa las solicitudes del período y las filtra por estado (HU-05).\nUn miembro del tribunal recibe solo los expedientes que tiene asignados (HU-07), y un estudiante,\nsolo las suyas (HU-04). El filtro por rol lo aplica el servicio con el rol del JWT.\n"
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"contenido\": [\n    {\n      \"id\": \"SOL-2026-014\",\n      \"periodo\": \"SPA-2026-2027\",\n      \"titulo\": \"Aplicación móvil para el control de asistencia con reconocimiento facial\",\n      \"estudiante\": {\n        \"nombre\": \"Ana Lucía Vera Mora\",\n        \"correo\": \"avera@uteq.edu.ec\"\n      },\n      \"tutor\": {\n        \"nombre\": \"Carlos Andrade Ruiz\",\n        \"correo\": \"candrade@uteq.edu.ec\"\n      },\n      \"estado\": \"EN_REVISION\",\n      \"informeCargado\": true,\n      \"reporteUrkundCargado\": true,\n      \"porcentajeUrkund\": 8.5,\n      \"fechaRegistro\": \"2026-12-02T09:30:00-05:00\",\n      \"fechaActualizacion\": \"2026-12-03T16:10:00-05:00\"\n    },\n    {\n      \"id\": \"SOL-2026-015\",\n      \"periodo\": \"SPA-2026-2027\",\n      \"titulo\": \"Sistema web para la gestión de inventario de laboratorios de la FCC\",\n      \"estudiante\": {\n        \"nombre\": \"Luis Fernando Mora Cedeño\",\n        \"correo\": \"lmora@uteq.edu.ec\"\n      },\n      \"tutor\": {\n        \"nombre\": \"María José Paredes León\",\n        \"correo\": \"mparedes@uteq.edu.ec\"\n      },\n      \"estado\": \"ENVIADA\",\n      \"informeCargado\": true,\n      \"reporteUrkundCargado\": false,\n      \"porcentajeUrkund\": null,\n      \"fechaRegistro\": \"2026-12-02T11:05:00-05:00\",\n      \"fechaActualizacion\": \"2026-12-02T11:20:00-05:00\"\n    }\n  ],\n  \"pagina\": 1,\n  \"tamano\": 20,\n  \"totalElementos\": 2,\n  \"totalPaginas\": 1\n}"
+						},
+						{
+							"name": "400 Algún parámetro de la consulta no es válido",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/solicitudes?periodo=SPA-2026-2027&pagina=1&tamano=20",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"solicitudes"
+									],
+									"query": [
+										{
+											"key": "periodo",
+											"value": "SPA-2026-2027",
+											"description": "Período académico"
+										},
+										{
+											"key": "estado",
+											"value": "",
+											"description": "Filtra por estado de la solicitud",
+											"disabled": true
+										},
+										{
+											"key": "pagina",
+											"value": "1",
+											"description": "Número de página, empieza en 1"
+										},
+										{
+											"key": "tamano",
+											"value": "20",
+											"description": "Cantidad de elementos por página"
+										}
+									]
+								},
+								"description": "Listar solicitudes con paginación\n\nEl coordinador de titulación revisa las solicitudes del período y las filtra por estado (HU-05).\nUn miembro del tribunal recibe solo los expedientes que tiene asignados (HU-07), y un estudiante,\nsolo las suyas (HU-04). El filtro por rol lo aplica el servicio con el rol del JWT.\n"
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"codigo\": \"PARAMETRO_INVALIDO\",\n  \"mensaje\": \"El tamaño de página debe estar entre 1 y 100\",\n  \"estado\": 400,\n  \"ruta\": \"/api/v1/solicitudes\",\n  \"fecha\": \"2026-12-02T10:00:00-05:00\",\n  \"detalles\": [\n    {\n      \"campo\": \"tamano\",\n      \"problema\": \"debe ser menor o igual que 100\"\n    }\n  ]\n}"
+						},
+						{
+							"name": "401 Falta el JWT, está vencido o su firma no es válida",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/solicitudes?periodo=SPA-2026-2027&pagina=1&tamano=20",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"solicitudes"
+									],
+									"query": [
+										{
+											"key": "periodo",
+											"value": "SPA-2026-2027",
+											"description": "Período académico"
+										},
+										{
+											"key": "estado",
+											"value": "",
+											"description": "Filtra por estado de la solicitud",
+											"disabled": true
+										},
+										{
+											"key": "pagina",
+											"value": "1",
+											"description": "Número de página, empieza en 1"
+										},
+										{
+											"key": "tamano",
+											"value": "20",
+											"description": "Cantidad de elementos por página"
+										}
+									]
+								},
+								"description": "Listar solicitudes con paginación\n\nEl coordinador de titulación revisa las solicitudes del período y las filtra por estado (HU-05).\nUn miembro del tribunal recibe solo los expedientes que tiene asignados (HU-07), y un estudiante,\nsolo las suyas (HU-04). El filtro por rol lo aplica el servicio con el rol del JWT.\n"
+							},
+							"status": "Unauthorized",
+							"code": 401,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"codigo\": \"NO_AUTENTICADO\",\n  \"mensaje\": \"Inicie sesión para continuar\",\n  \"estado\": 401,\n  \"ruta\": \"/api/v1/solicitudes\",\n  \"fecha\": \"2026-12-02T10:20:00-05:00\",\n  \"detalles\": []\n}"
+						},
+						{
+							"name": "404 El período no existe",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/solicitudes?periodo=SPA-2026-2027&pagina=1&tamano=20",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"solicitudes"
+									],
+									"query": [
+										{
+											"key": "periodo",
+											"value": "SPA-2026-2027",
+											"description": "Período académico"
+										},
+										{
+											"key": "estado",
+											"value": "",
+											"description": "Filtra por estado de la solicitud",
+											"disabled": true
+										},
+										{
+											"key": "pagina",
+											"value": "1",
+											"description": "Número de página, empieza en 1"
+										},
+										{
+											"key": "tamano",
+											"value": "20",
+											"description": "Cantidad de elementos por página"
+										}
+									]
+								},
+								"description": "Listar solicitudes con paginación\n\nEl coordinador de titulación revisa las solicitudes del período y las filtra por estado (HU-05).\nUn miembro del tribunal recibe solo los expedientes que tiene asignados (HU-07), y un estudiante,\nsolo las suyas (HU-04). El filtro por rol lo aplica el servicio con el rol del JWT.\n"
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"codigo\": \"PERIODO_NO_ENCONTRADO\",\n  \"mensaje\": \"No existe el período SPA-2030-2031\",\n  \"estado\": 404,\n  \"ruta\": \"/api/v1/solicitudes\",\n  \"fecha\": \"2026-12-02T10:00:00-05:00\",\n  \"detalles\": []\n}"
+						},
+						{
+							"name": "500 Error inesperado del servidor",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/solicitudes?periodo=SPA-2026-2027&pagina=1&tamano=20",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"solicitudes"
+									],
+									"query": [
+										{
+											"key": "periodo",
+											"value": "SPA-2026-2027",
+											"description": "Período académico"
+										},
+										{
+											"key": "estado",
+											"value": "",
+											"description": "Filtra por estado de la solicitud",
+											"disabled": true
+										},
+										{
+											"key": "pagina",
+											"value": "1",
+											"description": "Número de página, empieza en 1"
+										},
+										{
+											"key": "tamano",
+											"value": "20",
+											"description": "Cantidad de elementos por página"
+										}
+									]
+								},
+								"description": "Listar solicitudes con paginación\n\nEl coordinador de titulación revisa las solicitudes del período y las filtra por estado (HU-05).\nUn miembro del tribunal recibe solo los expedientes que tiene asignados (HU-07), y un estudiante,\nsolo las suyas (HU-04). El filtro por rol lo aplica el servicio con el rol del JWT.\n"
+							},
+							"status": "Internal Server Error",
+							"code": 500,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"codigo\": \"ERROR_INTERNO\",\n  \"mensaje\": \"Ocurrió un error inesperado. Intente de nuevo en unos minutos\",\n  \"estado\": 500,\n  \"ruta\": \"/api/v1/solicitudes\",\n  \"fecha\": \"2026-12-02T10:20:00-05:00\",\n  \"detalles\": []\n}"
+						}
+					],
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Responde 200\", () => pm.response.to.have.status(200));",
+									"const cuerpo = pm.response.json();",
+									"pm.test(\"Tiene los campos de la página\", () => pm.expect(cuerpo).to.have.all.keys([\"contenido\", \"pagina\", \"tamano\", \"totalElementos\", \"totalPaginas\"]));",
+									"pm.test(\"contenido es una lista\", () => pm.expect(cuerpo.contenido).to.be.an(\"array\"));",
+									"pm.test(\"Incluye la solicitud creada\", () => pm.expect(cuerpo.contenido.map(s => s.id)).to.include(pm.collectionVariables.get(\"idSolicitud\")));"
+								]
+							}
+						}
+					],
+					"id": "5fe512ab-3539-4d0d-83a0-1c7d37a1795f"
+				}
+			]
+		},
+		{
+			"name": "Reporte de URKUND",
+			"item": [
+				{
+					"name": "PUT /api/v1/solicitudes/{id}/reporte-urkund  (Registrar o reemplazar el reporte de URKUND)",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "porcentaje",
+									"value": "8.5",
+									"type": "text"
+								},
+								{
+									"key": "reporte",
+									"type": "file",
+									"src": "urkund-ejemplo.pdf"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/solicitudes/{{idSolicitud}}/reporte-urkund",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"solicitudes",
+								"{{idSolicitud}}",
+								"reporte-urkund"
+							]
+						},
+						"description": "Registrar o reemplazar el reporte de URKUND\n\nEl director registra el porcentaje de similitud y adjunta el PDF del reporte (HU-03). Cada\nexpediente tiene un solo reporte vigente, por eso se usa PUT: si se envía otra vez, reemplaza al\nanterior. Si el porcentaje supera el 20 %, la respuesta lo marca en `superaUmbral`.\n",
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{tokenDocente}}",
+									"type": "string"
+								}
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "200 Reporte registrado",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "porcentaje",
+											"type": "text",
+											"value": "8.5",
+											"description": "Porcentaje de similitud que muestra URKUND"
+										},
+										{
+											"key": "reporte",
+											"type": "file",
+											"description": "PDF del reporte de URKUND",
+											"src": []
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/solicitudes/SOL-2026-014/reporte-urkund",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"solicitudes",
+										"SOL-2026-014",
+										"reporte-urkund"
+									]
+								},
+								"description": "Registrar o reemplazar el reporte de URKUND\n\nEl director registra el porcentaje de similitud y adjunta el PDF del reporte (HU-03). Cada\nexpediente tiene un solo reporte vigente, por eso se usa PUT: si se envía otra vez, reemplaza al\nanterior. Si el porcentaje supera el 20 %, la respuesta lo marca en `superaUmbral`.\n"
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"porcentaje\": 8.5,\n  \"superaUmbral\": false,\n  \"nombreArchivo\": \"urkund-vera-mora.pdf\",\n  \"registradoPor\": \"candrade@uteq.edu.ec\",\n  \"fechaRegistro\": \"2026-12-03T16:10:00-05:00\"\n}"
+						},
+						{
+							"name": "400 El porcentaje está fuera de rango o falta el PDF del reporte",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "porcentaje",
+											"type": "text",
+											"value": "8.5",
+											"description": "Porcentaje de similitud que muestra URKUND"
+										},
+										{
+											"key": "reporte",
+											"type": "file",
+											"description": "PDF del reporte de URKUND",
+											"src": []
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/solicitudes/SOL-2026-014/reporte-urkund",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"solicitudes",
+										"SOL-2026-014",
+										"reporte-urkund"
+									]
+								},
+								"description": "Registrar o reemplazar el reporte de URKUND\n\nEl director registra el porcentaje de similitud y adjunta el PDF del reporte (HU-03). Cada\nexpediente tiene un solo reporte vigente, por eso se usa PUT: si se envía otra vez, reemplaza al\nanterior. Si el porcentaje supera el 20 %, la respuesta lo marca en `superaUmbral`.\n"
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"codigo\": \"REPORTE_INVALIDO\",\n  \"mensaje\": \"El porcentaje de similitud debe estar entre 0 y 100\",\n  \"estado\": 400,\n  \"ruta\": \"/api/v1/solicitudes/SOL-2026-014/reporte-urkund\",\n  \"fecha\": \"2026-12-03T16:10:00-05:00\",\n  \"detalles\": [\n    {\n      \"campo\": \"porcentaje\",\n      \"problema\": \"120 no está entre 0 y 100\"\n    }\n  ]\n}"
+						},
+						{
+							"name": "401 Falta el JWT, está vencido o su firma no es válida",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "porcentaje",
+											"type": "text",
+											"value": "8.5",
+											"description": "Porcentaje de similitud que muestra URKUND"
+										},
+										{
+											"key": "reporte",
+											"type": "file",
+											"description": "PDF del reporte de URKUND",
+											"src": []
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/solicitudes/SOL-2026-014/reporte-urkund",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"solicitudes",
+										"SOL-2026-014",
+										"reporte-urkund"
+									]
+								},
+								"description": "Registrar o reemplazar el reporte de URKUND\n\nEl director registra el porcentaje de similitud y adjunta el PDF del reporte (HU-03). Cada\nexpediente tiene un solo reporte vigente, por eso se usa PUT: si se envía otra vez, reemplaza al\nanterior. Si el porcentaje supera el 20 %, la respuesta lo marca en `superaUmbral`.\n"
+							},
+							"status": "Unauthorized",
+							"code": 401,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"codigo\": \"NO_AUTENTICADO\",\n  \"mensaje\": \"Inicie sesión para continuar\",\n  \"estado\": 401,\n  \"ruta\": \"/api/v1/solicitudes\",\n  \"fecha\": \"2026-12-02T10:20:00-05:00\",\n  \"detalles\": []\n}"
+						},
+						{
+							"name": "403 El JWT es válido, pero el rol o el usuario no puede hacer esta operación",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "porcentaje",
+											"type": "text",
+											"value": "8.5",
+											"description": "Porcentaje de similitud que muestra URKUND"
+										},
+										{
+											"key": "reporte",
+											"type": "file",
+											"description": "PDF del reporte de URKUND",
+											"src": []
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/solicitudes/SOL-2026-014/reporte-urkund",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"solicitudes",
+										"SOL-2026-014",
+										"reporte-urkund"
+									]
+								},
+								"description": "Registrar o reemplazar el reporte de URKUND\n\nEl director registra el porcentaje de similitud y adjunta el PDF del reporte (HU-03). Cada\nexpediente tiene un solo reporte vigente, por eso se usa PUT: si se envía otra vez, reemplaza al\nanterior. Si el porcentaje supera el 20 %, la respuesta lo marca en `superaUmbral`.\n"
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"codigo\": \"SIN_PERMISO\",\n  \"mensaje\": \"No tiene permiso para ver esta solicitud\",\n  \"estado\": 403,\n  \"ruta\": \"/api/v1/solicitudes/SOL-2026-015\",\n  \"fecha\": \"2026-12-02T10:20:00-05:00\",\n  \"detalles\": []\n}"
+						},
+						{
+							"name": "404 No existe una solicitud con ese identificador",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "porcentaje",
+											"type": "text",
+											"value": "8.5",
+											"description": "Porcentaje de similitud que muestra URKUND"
+										},
+										{
+											"key": "reporte",
+											"type": "file",
+											"description": "PDF del reporte de URKUND",
+											"src": []
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/solicitudes/SOL-2026-014/reporte-urkund",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"solicitudes",
+										"SOL-2026-014",
+										"reporte-urkund"
+									]
+								},
+								"description": "Registrar o reemplazar el reporte de URKUND\n\nEl director registra el porcentaje de similitud y adjunta el PDF del reporte (HU-03). Cada\nexpediente tiene un solo reporte vigente, por eso se usa PUT: si se envía otra vez, reemplaza al\nanterior. Si el porcentaje supera el 20 %, la respuesta lo marca en `superaUmbral`.\n"
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"codigo\": \"SOLICITUD_NO_ENCONTRADA\",\n  \"mensaje\": \"No existe la solicitud SOL-2026-099\",\n  \"estado\": 404,\n  \"ruta\": \"/api/v1/solicitudes/SOL-2026-099\",\n  \"fecha\": \"2026-12-02T10:20:00-05:00\",\n  \"detalles\": []\n}"
+						},
+						{
+							"name": "500 Error inesperado del servidor",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "porcentaje",
+											"type": "text",
+											"value": "8.5",
+											"description": "Porcentaje de similitud que muestra URKUND"
+										},
+										{
+											"key": "reporte",
+											"type": "file",
+											"description": "PDF del reporte de URKUND",
+											"src": []
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/solicitudes/SOL-2026-014/reporte-urkund",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"solicitudes",
+										"SOL-2026-014",
+										"reporte-urkund"
+									]
+								},
+								"description": "Registrar o reemplazar el reporte de URKUND\n\nEl director registra el porcentaje de similitud y adjunta el PDF del reporte (HU-03). Cada\nexpediente tiene un solo reporte vigente, por eso se usa PUT: si se envía otra vez, reemplaza al\nanterior. Si el porcentaje supera el 20 %, la respuesta lo marca en `superaUmbral`.\n"
+							},
+							"status": "Internal Server Error",
+							"code": 500,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"codigo\": \"ERROR_INTERNO\",\n  \"mensaje\": \"Ocurrió un error inesperado. Intente de nuevo en unos minutos\",\n  \"estado\": 500,\n  \"ruta\": \"/api/v1/solicitudes\",\n  \"fecha\": \"2026-12-02T10:20:00-05:00\",\n  \"detalles\": []\n}"
+						}
+					],
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Responde 200\", () => pm.response.to.have.status(200));",
+									"const cuerpo = pm.response.json();",
+									"pm.test(\"Tiene los campos de ReporteUrkund\", () => pm.expect(cuerpo).to.have.all.keys([\"porcentaje\", \"superaUmbral\", \"nombreArchivo\", \"registradoPor\", \"fechaRegistro\"]));",
+									"pm.test(\"8,5 % no supera el umbral\", () => pm.expect(cuerpo.superaUmbral).to.be.false);"
+								]
+							}
+						}
+					],
+					"id": "ac4390f6-21eb-44bd-a151-70aeb9ff3e6f"
+				}
+			]
+		},
+		{
+			"name": "Seguridad",
+			"item": [
+				{
+					"name": "GET /api/v1/solicitudes sin token (debe dar 401)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/solicitudes?periodo=SPA-2026-2027&pagina=1&tamano=20",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"solicitudes"
+							],
+							"query": [
+								{
+									"key": "periodo",
+									"value": "SPA-2026-2027"
+								},
+								{
+									"key": "pagina",
+									"value": "1"
+								},
+								{
+									"key": "tamano",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Listar solicitudes con paginación\n\nEl coordinador de titulación revisa las solicitudes del período y las filtra por estado (HU-05).\nUn miembro del tribunal recibe solo los expedientes que tiene asignados (HU-07), y un estudiante,\nsolo las suyas (HU-04). El filtro por rol lo aplica el servicio con el rol del JWT.\n",
+						"auth": {
+							"type": "noauth"
+						}
+					},
+					"response": [
+						{
+							"name": "401 Falta el JWT, está vencido o su firma no es válida",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/solicitudes?periodo=SPA-2026-2027&pagina=1&tamano=20",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"solicitudes"
+									],
+									"query": [
+										{
+											"key": "periodo",
+											"value": "SPA-2026-2027",
+											"description": "Período académico"
+										},
+										{
+											"key": "estado",
+											"value": "",
+											"description": "Filtra por estado de la solicitud",
+											"disabled": true
+										},
+										{
+											"key": "pagina",
+											"value": "1",
+											"description": "Número de página, empieza en 1"
+										},
+										{
+											"key": "tamano",
+											"value": "20",
+											"description": "Cantidad de elementos por página"
+										}
+									]
+								},
+								"description": "Listar solicitudes con paginación\n\nEl coordinador de titulación revisa las solicitudes del período y las filtra por estado (HU-05).\nUn miembro del tribunal recibe solo los expedientes que tiene asignados (HU-07), y un estudiante,\nsolo las suyas (HU-04). El filtro por rol lo aplica el servicio con el rol del JWT.\n"
+							},
+							"status": "Unauthorized",
+							"code": 401,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"codigo\": \"NO_AUTENTICADO\",\n  \"mensaje\": \"Inicie sesión para continuar\",\n  \"estado\": 401,\n  \"ruta\": \"/api/v1/solicitudes\",\n  \"fecha\": \"2026-12-02T10:20:00-05:00\",\n  \"detalles\": []\n}"
+						}
+					],
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Responde 401\", () => pm.response.to.have.status(401));",
+									"const cuerpo = pm.response.json();",
+									"pm.test(\"Usa el formato de Error\", () => pm.expect(cuerpo).to.have.all.keys([\"codigo\", \"mensaje\", \"estado\", \"ruta\", \"fecha\", \"detalles\"]));",
+									"pm.test(\"El código es NO_AUTENTICADO\", () => pm.expect(cuerpo.codigo).to.eql(\"NO_AUTENTICADO\"));"
+								]
+							}
+						}
+					],
+					"id": "b79580b8-5f83-47c7-bb08-8e9305e178c8"
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "idSolicitud",
+			"value": ""
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{token}}",
+				"type": "string"
+			}
+		]
+	}
 }
