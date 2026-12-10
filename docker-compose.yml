@@ -1,0 +1,58 @@
+name: pfc-bbm
+
+services:
+  solicitudes:
+    build: ./src/solicitudes-api
+    image: pfc-bbm/solicitudes-api:1.0
+    environment:
+      BD_HOST: bd-solicitudes
+      BD_PUERTO: 5432
+      BD_NOMBRE: ${POSTGRES_DB}
+      BD_USUARIO: ${POSTGRES_USER}
+      BD_CLAVE: ${POSTGRES_PASSWORD}
+      JWT_SECRETO: ${JWT_SECRETO}
+    ports:
+      - "${PUERTO_API}:8000"
+    depends_on:
+      bd-solicitudes:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - backend
+
+  bd-solicitudes:
+    image: postgres:17.12-alpine3.25
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - datos-solicitudes:/var/lib/postgresql/data
+      - ./src/solicitudes-api/sql:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - backend
+
+  portainer:
+    image: portainer/portainer-ce:2.45.5
+    ports:
+      - "${PUERTO_PORTAINER}:9443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - datos-portainer:/data
+    restart: unless-stopped
+    networks:
+      - monitoreo
+
+networks:
+  backend:
+  monitoreo:
+
+volumes:
+  datos-solicitudes:
+  datos-portainer:
