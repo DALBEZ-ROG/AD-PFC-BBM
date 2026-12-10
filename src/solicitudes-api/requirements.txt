@@ -1,0 +1,6 @@
+fastapi==0.166.0
+uvicorn==0.56.0
+psycopg[binary]==3.3.10
+psycopg-pool==3.3.4
+pyjwt==2.15.1
+python-multipart==0.0.34
