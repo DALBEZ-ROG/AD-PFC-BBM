@@ -11,14 +11,28 @@ services:
       BD_USUARIO: ${POSTGRES_USER}
       BD_CLAVE: ${POSTGRES_PASSWORD}
       JWT_SECRETO: ${JWT_SECRETO}
-    ports:
-      - "${PUERTO_API}:8000"
+    expose:
+      - "8000"
     depends_on:
       bd-solicitudes:
         condition: service_healthy
     restart: unless-stopped
     networks:
+      - frontend
       - backend
+
+  gateway:
+    image: nginx:1.31.11-alpine3.24
+    ports:
+      - "${PUERTO_API}:80"
+    volumes:
+      - ./gateway/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      solicitudes:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - frontend
 
   bd-solicitudes:
     image: postgres:17.12-alpine3.25
@@ -50,6 +64,7 @@ services:
       - monitoreo
 
 networks:
+  frontend:
   backend:
   monitoreo:
 
