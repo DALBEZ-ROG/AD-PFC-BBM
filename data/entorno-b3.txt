@@ -1,0 +1,2 @@
+Docker Desktop | CPUs 12 | RAM 7966130176 | Docker 29.4.3
+AMD Ryzen 5 7535HS with Radeon Graphics        
