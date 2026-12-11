@@ -54,3 +54,12 @@ Dariem Benites. Antes de medir el B1 escribí las hipótesis:
 - H1d. Las dos tardan lo mismo en quedar healthy, porque ejecutan el mismo código.
 
 Problema resuelto: el PDF de ejemplo del reporte de URKUND se guardaba en Git como texto y cambiaba al clonarlo en Windows. Agregué un `.gitattributes` para que los PDF y las imágenes se traten como binarios.
+
+Corrimos el B1 en mi laptop entre las 22:18 y las 22:20, con 3 repeticiones por variante. Lo que salió frente a las hipótesis:
+
+- H1a se cumple: la imagen multietapa pesa 246,5 MB y la de una etapa 1516,1 MB, un 83,7 % menos.
+- H1b no se cumple del todo: sin caché, la multietapa tardó en promedio 14,82 s y la de una etapa 12,21 s. La multietapa tarda unos 2,6 s más porque tiene que armar una segunda etapa y copiar el entorno virtual.
+- H1c se cumple: con caché, las dos se reconstruyeron en poco más de 1 s (1,17 s y 1,22 s).
+- H1d se cumple: las dos quedaron healthy en 1,59 s en promedio.
+
+Los datos están en `data/b1_multietapa.csv` y el entorno de la medición en `data/entorno-b1-dari.txt`.
