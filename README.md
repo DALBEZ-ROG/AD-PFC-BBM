@@ -13,11 +13,120 @@ Desde la semana 5 el PFC lo continúa el equipo BBM, con el proyecto que Dariem 
 Este repositorio es una copia de [reyshadow0/isr701-pfc](https://github.com/reyshadow0/isr701-pfc) con todo
 su historial, así que los commits de E1 siguen a nombre de sus autores.
 
-| Integrante | GitHub |
+| Integrante | GitHub | Qué hizo en GA-PE-U2 |
+|---|---|---|
+| Benites Pérez Dariem Alberto | [@DALBEZ-ROG](https://github.com/DALBEZ-ROG) | Microservicio, Dockerfile, docker-compose, experimento B1 e informe |
+| Bueno Troya Erwin Daniel | [@Troyano2004](https://github.com/Troyano2004) | Colección de Postman y experimento B2 |
+| Mendoza Villarroel Elian Jossue | [@Elianmen123](https://github.com/Elianmen123) | Gateway Nginx, experimento B3 y análisis de datos |
+
+## GA-PE-U2: el servicio de Solicitudes en contenedores
+
+El servicio de Solicitudes y documentos corre en Python 3.12 con FastAPI y guarda sus datos en PostgreSQL 17.
+Sigue el contrato de la FORM-TL-03 ([`docs/api/openapi.yaml`](docs/api/openapi.yaml)) y tiene cuatro rutas:
+
+| Método y ruta | Qué hace | Quién puede |
+|---|---|---|
+| `POST /api/v1/solicitudes` | Registra una solicitud de pre-sustentación | Estudiante |
+| `GET /api/v1/solicitudes` | Lista las solicitudes con paginación | Cada rol ve las suyas; el coordinador ve todas |
+| `GET /api/v1/solicitudes/{id}` | Consulta una solicitud | El estudiante dueño, su tutor o el coordinador |
+| `PUT /api/v1/solicitudes/{id}/reporte-urkund` | Registra o reemplaza el reporte de URKUND (PDF) | El docente tutor |
+
+Todas piden un token JWT. Sin token responden 401. `GET /salud` no pide token: Docker la usa para saber
+si el servicio está sano.
+
+### Qué levanta el `docker-compose.yml`
+
+| Contenedor | Imagen | Para qué |
+|---|---|---|
+| `solicitudes` | `pfc-bbm/solicitudes-api:1.0`, construida con [`src/solicitudes-api/Dockerfile`](src/solicitudes-api/Dockerfile) | El microservicio, en el puerto `PUERTO_API` (8080 por defecto) |
+| `bd-solicitudes` | `postgres:17.12-alpine3.25` | La base del servicio. Sus datos quedan en el volumen `datos-solicitudes` |
+| `portainer` | `portainer/portainer-ce:2.45.5` | Panel para ver los contenedores, en https://localhost:9443 |
+
+El servicio y la base están en la red `backend`. Portainer está en la red `monitoreo`. El servicio
+arranca cuando la base ya responde (`depends_on` con `service_healthy`), y los tres se reinician solos si
+se caen (`restart: unless-stopped`).
+
+### Requisitos
+
+- Docker Desktop con Docker Compose v2 (probado con Docker Engine 29.10.1 y Compose 5.8.1).
+- Git.
+- Python 3.10 o más nuevo, solo para correr los scripts de los experimentos. No hace falta instalar
+  paquetes: usan solo la biblioteca estándar.
+- Los puertos 8080 y 9443 libres. Si están ocupados, cámbialos en el `.env`.
+
+### Levantar el sistema desde cero
+
+En PowerShell:
+
+```powershell
+git clone https://github.com/DALBEZ-ROG/AD-PFC-BBM.git
+cd AD-PFC-BBM
+Copy-Item .env.example .env
+docker compose up -d --build
+docker compose ps
+```
+
+Antes de levantarlo, abre `.env` y cambia `POSTGRES_PASSWORD` y `JWT_SECRETO` por valores tuyos.
+El `.env` no se sube al repositorio, porque está en `.gitignore`.
+
+Al rato, `docker compose ps` muestra `bd-solicitudes` y `solicitudes` como `(healthy)`. Para revisarlo:
+
+```powershell
+curl.exe http://localhost:8080/salud
+```
+
+Para apagar todo sin perder los datos, usa `docker compose down`. Con `docker compose down -v` también se
+borran los volúmenes y la base vuelve a empezar vacía.
+
+### Sacar los tokens de prueba
+
+El servicio trae un comando que firma un token con el `JWT_SECRETO` del `.env`. La base ya tiene cargados
+el período `SPA-2026-2027` y los docentes `candrade@uteq.edu.ec` y `mparedes@uteq.edu.ec`.
+
+```powershell
+docker compose exec solicitudes python -m app.token
+docker compose exec solicitudes python -m app.token --rol DOCENTE --correo candrade@uteq.edu.ec --nombre "Carlos Andrade Ruiz"
+docker compose exec solicitudes python -m app.token --rol COORDINADOR --correo coordinacion@uteq.edu.ec --nombre "Coordinacion"
+```
+
+El primero es de una estudiante, el segundo del docente tutor y el tercero del coordinador. Duran 8 horas.
+
+### Probar con Postman
+
+1. En Postman, usa **Import** con
+   [`docs/api/solicitudes.postman_collection.json`](docs/api/solicitudes.postman_collection.json) y
+   [`docs/api/pfc-bbm-local.postman_environment.json`](docs/api/pfc-bbm-local.postman_environment.json).
+2. Elige el entorno «PFC BBM local» y pega los tres tokens en `tokenEstudiante`, `tokenDocente` y
+   `tokenCoordinador`.
+3. Abre la colección y dale a **Run**. Son 5 peticiones con 18 pruebas, entre ellas una sin token que
+   debe dar 401. La petición del reporte de URKUND sube el archivo
+   [`docs/api/urkund-ejemplo.pdf`](docs/api/urkund-ejemplo.pdf): si Postman no lo encuentra, elígelo
+   otra vez en la pestaña **Body**.
+
+### Repetir los experimentos
+
+Cada script deja su CSV en `data/` y vuelve a calcular `data/SHA256SUMS`. Los CSV no se editan a mano.
+Para comprobar que no cambiaron, en Git Bash: `cd data && sha256sum -c SHA256SUMS`.
+
+| Experimento | Comando, desde la raíz y con el sistema levantado | Qué mide | Tarda |
+|---|---|---|---|
+| B1: una etapa contra multietapa | `python experimentos/b1_multietapa.py` | Tamaño de la imagen, construcción sin caché, construcción con caché después de cambiar una línea y tiempo hasta `healthy`. 3 repeticiones | Unos 3 min |
+| B2: recuperación ante fallos | `python experimentos/b2_recuperacion.py` | Qué responde el API con la base caída, cuánto tarda en verse `unhealthy` y cuánto tarda Docker en levantar el servicio cuando su proceso muere. 5 repeticiones | Unos 5 min |
+
+B1 construye sus imágenes con los nombres `pfc-bbm/b1-una-etapa` y `pfc-bbm/b1-multietapa`, y cambia una
+línea de `src/solicitudes-api/app/version.py` que deja como estaba al terminar. B2 detiene la base y
+reinicia el servicio, así que no lo corras mientras pruebas con Postman.
+
+### Evidencias de GA-PE-U2
+
+| Ruta | Contenido |
 |---|---|
-| Benites Pérez Dariem Alberto | [@DALBEZ-ROG](https://github.com/DALBEZ-ROG) |
-| Bueno Troya Erwin Daniel | [@Troyano2004](https://github.com/Troyano2004) |
-| Mendoza Villarroel Elian Jossue | [@Elianmen123](https://github.com/Elianmen123) |
+| [`data/`](data/) | CSV de cada experimento, `SHA256SUMS` y el entorno de cada máquina donde se midió |
+| [`evidencias/capturas/ga-pe-u2/`](evidencias/capturas/ga-pe-u2/) | Capturas con usuario, máquina, fecha y hora, tomadas en el equipo de cada integrante |
+| [`BITACORA.md`](BITACORA.md) | Las sesiones de trabajo, con las hipótesis escritas antes de medir |
+| [`docs/ga-pe-u2/caratula/`](docs/ga-pe-u2/caratula/) | Carátula para el SGA. Se compila con una pasada de `pdflatex caratula.tex` |
+
+## Entregas anteriores del equipo BBM
 
 ### FORM-TL-02: diseño de la arquitectura de microservicios
 
@@ -74,10 +183,15 @@ bibliografía). La carátula del SGA está en `docs/form-tl-03/caratula/` y se c
 
 | Ruta | Contenido |
 |---|---|
-| `src/proto/` | Contrato gRPC (`solicitudes.proto`) y el código generado a partir de él |
-| `src/solicitudes/` | Servicio Solicitudes y documentos (servidor gRPC) |
-| `src/evaluacion/` | Servicio Evaluación y actas (consulta a Solicitudes por gRPC) |
-| `requirements.txt` | Paquetes de Python del esqueleto, con versión fija |
+| `src/solicitudes-api/` | Servicio Solicitudes de GA-PE-U2: código en `app/`, esquema en `sql/`, los dos Dockerfile y `.dockerignore` |
+| `docker-compose.yml` y `.env.example` | Despliegue de GA-PE-U2 y las variables que hay que poner en `.env` |
+| `experimentos/` | Scripts de los experimentos de GA-PE-U2 |
+| `data/` | Datos medidos en GA-PE-U2, con sus hashes |
+| `docs/api/` | Contrato OpenAPI y colección de Postman |
+| `src/proto/` | Contrato gRPC (`solicitudes.proto`) del esqueleto de E1 y el código generado a partir de él |
+| `src/solicitudes/` | Servicio Solicitudes del esqueleto de E1 (servidor gRPC) |
+| `src/evaluacion/` | Servicio Evaluación del esqueleto de E1 (consulta a Solicitudes por gRPC) |
+| `requirements.txt` | Paquetes de Python del esqueleto de E1, con versión fija |
 | `docs/main.tex` | Archivo principal del documento |
 | `docs/secciones/` | Una sección del documento por archivo |
 | `docs/referencias.bib` | Referencias (BibLaTeX, estilo IEEE) |
@@ -88,7 +202,10 @@ bibliografía). La carátula del SGA está en `docs/form-tl-03/caratula/` y se c
 | `evidencias/` | Levantamiento de información, fotografías de las sesiones y capturas del esqueleto |
 | `BITACORA.md` | Bitácora de las sesiones de trabajo del equipo |
 
-## Cómo ejecutar el esqueleto
+## Esqueleto gRPC de E1 (equipo BCCP)
+
+Esta parte es de E1 y se deja como historial. Para levantar el servicio actual, ve a
+[GA-PE-U2](#ga-pe-u2-el-servicio-de-solicitudes-en-contenedores).
 
 El esqueleto de E1 tiene dos servicios que se hablan por gRPC, como decide el ADR-002.
 Evaluación y actas le pregunta a Solicitudes y documentos por una solicitud, y Solicitudes responde con
@@ -191,7 +308,7 @@ python -m grpc_tools.protoc -I . --python_out=. --grpc_python_out=. src/proto/so
 
 [Video de demostración](https://youtu.be/9z9n4sfSKrc)
 
-## Compilación del documento
+## Compilación del documento de E1
 
 - **Compilador:** `pdflatex`
 - **Bibliografía:** `biber` (paquete `biblatex` con estilo `ieee`)
