@@ -124,7 +124,28 @@ reinicia el servicio, así que no lo corras mientras pruebas con Postman.
 | [`data/`](data/) | CSV de cada experimento, `SHA256SUMS` y el entorno de cada máquina donde se midió |
 | [`evidencias/capturas/ga-pe-u2/`](evidencias/capturas/ga-pe-u2/) | Capturas con usuario, máquina, fecha y hora, tomadas en el equipo de cada integrante |
 | [`BITACORA.md`](BITACORA.md) | Las sesiones de trabajo, con las hipótesis escritas antes de medir |
+| [`docs/ga-pe-u2/main.pdf`](docs/ga-pe-u2/main.pdf) | Informe de la práctica |
 | [`docs/ga-pe-u2/caratula/`](docs/ga-pe-u2/caratula/) | Carátula para el SGA. Se compila con una pasada de `pdflatex caratula.tex` |
+
+### Compilar el informe de GA-PE-U2
+
+- **Compilador:** `pdflatex`, con `biber` para la bibliografía (`biblatex` con estilo `ieee`).
+- **Archivo principal:** `docs/ga-pe-u2/main.tex`. Cada sección está en `docs/ga-pe-u2/secciones/` y las
+  referencias en `docs/ga-pe-u2/referencias.bib`.
+- **Probado con:** MiKTeX 26.5 en Windows.
+
+```bash
+cd docs/ga-pe-u2
+pdflatex main.tex
+biber main
+pdflatex main.tex
+pdflatex main.tex
+```
+
+El informe toma el Dockerfile y el `docker-compose.yml` directamente de sus carpetas, las capturas de
+`evidencias/capturas/ga-pe-u2/` y las tablas de `docs/ga-pe-u2/tablas/`, que genera
+`analysis/analizar.py`. Usa los mismos paquetes del documento de E1 (ver [Dependencias](#dependencias)),
+más `xltabular`, `float`, `tikz` y `xurl`.
 
 ## Entregas anteriores del equipo BBM
 
