@@ -1,0 +1,9 @@
+Equipo: ROG-STRIX-G18 (Dariem Benites)
+Fecha: 2026-12-10 22:18 a 22:20 (UTC-5)
+Sistema: Microsoft Windows 11 Home 10.0.26300
+CPU: AMD Ryzen 9 8940HX with Radeon Graphics, 16 nucleos, 32 hilos
+RAM: 15.2 GB
+Docker Engine: 29.10.1
+Docker Compose: 5.8.1
+Docker Desktop: Docker Desktop, 32 CPU y 7.4 GB para la VM
+Python del script: Python 3.13.17
