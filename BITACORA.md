@@ -63,3 +63,25 @@ Corrimos el B1 en mi laptop entre las 22:18 y las 22:20, con 3 repeticiones por 
 - H1d se cumple: las dos quedaron healthy en 1,59 s en promedio.
 
 Los datos están en `data/b1_multietapa.csv` y el entorno de la medición en `data/entorno-b1-dari.txt`.
+
+### Miércoles 9 de diciembre de 2026
+
+Elian Mendoza. Agregué el gateway Nginx delante del servicio de Solicitudes y cambié el compose para que el API pueda tener varias réplicas y solo el gateway publique el puerto 8080. Lo levanté y lo escalé a 3 réplicas.
+
+Problemas resueltos: el gateway no arrancaba porque el puerto 8080 ya lo usaba un contenedor de otro proyecto mío, así que lo detuve. Después el gateway no encontraba el nombre `solicitudes`, porque había quedado mal conectado a la red tras ese primer fallo; lo recreé con `docker compose up -d --force-recreate gateway` y ya repartió las peticiones entre las 3 réplicas.
+
+### Jueves 10 de diciembre de 2026
+
+Elian Mendoza. Subí el script del B3 antes de correrlo. Para no afectar las mediciones apagué los contenedores de mi otro proyecto. Corrí el B3 en mi PC a las 21:10: con 1 y con 3 réplicas, 3 veces 1000 solicitudes con 20 clientes a la vez. Resultados en promedio:
+
+- 1 réplica: 116,8 solicitudes por segundo, latencia media de 171,2 ms y percentil 95 de 219 ms.
+- 3 réplicas: 246,1 solicitudes por segundo, latencia media de 81,4 ms y percentil 95 de 242 ms.
+- No hubo errores en ninguna corrida.
+
+Con 3 réplicas el sistema atendió 2,1 veces más solicitudes por segundo y la latencia media bajó a menos de la mitad. El percentil 95 subió un poco porque las 3 réplicas comparten el mismo procesador de mi PC.
+
+Los datos están en `data/b3_escalado.csv` y el entorno de la medición en `data/entorno-b3.txt`.
+
+### Viernes 11 de diciembre de 2026
+
+Elian Mendoza. Problema resuelto: al unir mi rama con `main` hubo un conflicto en `data/SHA256SUMS`, porque Dari y yo habíamos subido cada uno el archivo con la huella de su propio CSV. Lo regeneré con las huellas de los dos CSV y fusioné mi PR #2.
