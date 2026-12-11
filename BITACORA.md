@@ -35,3 +35,31 @@ Por mi parte, corregí el formato de la HU-01 y dejé claro que la Ing. Nancy Ro
 ### Domingo 22 de noviembre de 2026
 
 A las 11:00 nos reunimos por Zoom los cuatro integrantes: Dariem Benites, Jilmar Cedeño, Mario Castro y yo, Steven Pozo. En esta reunión grabamos el video final del proyecto y logramos terminarlo.
+
+## GA-PE-U2: contenerización del microservicio (equipo BBM)
+
+### Miércoles 9 de diciembre de 2026
+
+Dariem Benites. Repartimos el trabajo: yo hago el microservicio, el Dockerfile, el docker-compose y el experimento B1; Erwin hace la colección de Postman y el B2; Elian hace el gateway Nginx, el B3 y el script de análisis.
+
+Con ayuda de Claude armé el servicio de Solicitudes en FastAPI con cuatro rutas del contrato de la TL-03, el Dockerfile multietapa, el de una sola etapa y el compose con la base y Portainer. Lo levanté desde una copia limpia y probé las rutas. También hice la carátula.
+
+### Jueves 10 de diciembre de 2026
+
+Dariem Benites. Antes de medir el B1 escribí las hipótesis:
+
+- H1a. La imagen multietapa pesa al menos un 50 % menos que la de una sola etapa, porque solo lleva Python slim y las librerías instaladas, sin compiladores.
+- H1b. Sin caché, las dos tardan parecido en construirse, porque las dos instalan las mismas dependencias.
+- H1c. Con caché, después de cambiar una línea del código, las dos se reconstruyen en pocos segundos, porque solo se repite la copia de `app/`.
+- H1d. Las dos tardan lo mismo en quedar healthy, porque ejecutan el mismo código.
+
+Problema resuelto: el PDF de ejemplo del reporte de URKUND se guardaba en Git como texto y cambiaba al clonarlo en Windows. Agregué un `.gitattributes` para que los PDF y las imágenes se traten como binarios.
+
+Corrimos el B1 en mi laptop entre las 22:18 y las 22:20, con 3 repeticiones por variante. Lo que salió frente a las hipótesis:
+
+- H1a se cumple: la imagen multietapa pesa 246,5 MB y la de una etapa 1516,1 MB, un 83,7 % menos.
+- H1b no se cumple del todo: sin caché, la multietapa tardó en promedio 14,82 s y la de una etapa 12,21 s. La multietapa tarda unos 2,6 s más porque tiene que armar una segunda etapa y copiar el entorno virtual.
+- H1c se cumple: con caché, las dos se reconstruyeron en poco más de 1 s (1,17 s y 1,22 s).
+- H1d se cumple: las dos quedaron healthy en 1,59 s en promedio.
+
+Los datos están en `data/b1_multietapa.csv` y el entorno de la medición en `data/entorno-b1-dari.txt`.

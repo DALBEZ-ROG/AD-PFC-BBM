@@ -1,0 +1,30 @@
+\section{Introducción}
+
+En la FORM-TL-03 escribimos el contrato OpenAPI del servicio de Solicitudes y documentos. En esta práctica
+lo pasamos a código y lo pusimos en contenedores. El servicio quedó en Python 3.12 con FastAPI, guarda sus
+datos en PostgreSQL 17 y se levanta con un solo \texttt{docker compose up} a partir de un clon del
+repositorio y un archivo \texttt{.env} copiado de \texttt{.env.example}.
+
+El servicio implementa cuatro rutas del contrato. Todas piden un token JWT firmado con HS256, como
+recomiendan las revisiones sobre autenticación en microservicios \cite{deAlmeida2022,Venkauskas2023}:
+
+\begin{itemize}
+  \item \texttt{POST /api/v1/solicitudes}: una estudiante registra su solicitud de pre-sustentación y el
+    servicio responde 201 con la cabecera \texttt{Location}.
+  \item \texttt{GET /api/v1/solicitudes}: lista paginada. Cada rol ve solo lo que le corresponde y el
+    coordinador ve todas.
+  \item \texttt{GET /api/v1/solicitudes/\{id\}}: consulta una solicitud. Otro estudiante o un docente
+    que no es el tutor reciben 403.
+  \item \texttt{PUT /api/v1/solicitudes/\{id\}/reporte-urkund}: el docente tutor sube el PDF del reporte
+    de URKUND con su porcentaje. Si pasa del 20~\%, la respuesta lo marca.
+\end{itemize}
+
+Las dos rutas de informes del contrato no se implementaron, porque necesitan almacenamiento de objetos
+y eso corresponde a E3. Los errores siguen un mismo formato JSON con \texttt{codigo}, \texttt{mensaje},
+\texttt{estado}, \texttt{ruta} y \texttt{fecha}, y los códigos HTTP siguen la semántica de
+RFC~9110 \cite{Fielding2022}.
+
+Con el sistema desplegado hicimos tres experimentos. B1 compara una imagen de una sola etapa con una
+multietapa. B2 mide qué pasa cuando se cae la base de datos y cuando se cae el servicio. B3 compara una
+réplica contra tres detrás de un gateway Nginx. Cada experimento se repitió al menos tres veces, sus
+datos están en \texttt{data/} con sus hashes SHA-256 y las tablas salen de un script.

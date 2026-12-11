@@ -1,0 +1,110 @@
+\documentclass[11pt,a4paper]{article}
+
+\newcommand{\codigoactividad}{GA-PE-U2}
+\newcommand{\nombreactividad}{Práctica experimental de la Unidad 2: arquitectura, API y contenerización del sistema}
+\newcommand{\nombreproyecto}{Sistema de gestión de pre-sustentaciones de trabajos de titulación}
+\newcommand{\repositorio}{https://github.com/DALBEZ-ROG/AD-PFC-BBM}
+\newcommand{\fechaentrega}{12 de diciembre de 2026}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[american,spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{array}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{positioning,shapes.geometric,fit,arrows.meta}
+\usepackage{csquotes}
+\usepackage[backend=biber,style=ieee,autolang=other]{biblatex}
+\addbibresource{referencias.bib}
+\DeclareFieldFormat{sentencecase}{#1}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\usepackage{xurl}
+
+\graphicspath{{../../evidencias/capturas/ga-pe-u2/}{../../analysis/graficos/}}
+\setlength{\emergencystretch}{3em}
+\setcounter{biburlnumpenalty}{100}
+\setcounter{biburlucpenalty}{100}
+\setcounter{biburllcpenalty}{100}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  frame=single,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+}
+\renewcommand{\lstlistingname}{Listado}
+
+\newcommand{\seccion}[1]{\IfFileExists{secciones/#1.tex}{\input{secciones/#1}}{}}
+\newcommand{\tabla}[1]{\IfFileExists{tablas/#1.tex}{\input{tablas/#1}}{}}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  {\large\bfseries UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO\par}
+  \vspace{0.3cm}
+  {Facultad de Ciencias de la Computación\par}
+  {Carrera de Software\par}
+  \vspace{1.8cm}
+  {\large\bfseries Aplicaciones Distribuidas (ISR-701)\par}
+  \vspace{1cm}
+  {\Large\bfseries \codigoactividad\par}
+  \vspace{0.3cm}
+  {\large \nombreactividad\par}
+  \vspace{1cm}
+  {\LARGE\bfseries \nombreproyecto\par}
+  \vfill
+  \renewcommand{\arraystretch}{1.4}
+  {\small
+  \begin{tabular}{>{\bfseries}p{5.6cm} p{5.6cm} l}
+    Integrante & \textbf{Rol en la práctica} & \textbf{GitHub} \\
+    \midrule
+    Benites Pérez Dariem Alberto & Microservicio, Dockerfile, compose, B1 e informe & DALBEZ-ROG \\
+    Bueno Troya Erwin Daniel & Colección de Postman y B2 & Troyano2004 \\
+    Mendoza Villarroel Elian Jossue & Gateway Nginx, B3 y análisis & Elianmen123 \\
+  \end{tabular}}
+  \vspace{1cm}
+
+  \begin{tabular}{>{\bfseries}r l}
+    Equipo: & BBM \\
+    Docente: & Gleiston Cicerón Guerrero Ulloa, PhD \\
+    Nivel y paralelo: & Séptimo nivel, paralelo B \\
+    Período: & SPA 2026--2027 \\
+    Fecha: & \fechaentrega \\
+  \end{tabular}
+  \vspace{1cm}
+
+  {\small Repositorio: \url{\repositorio}\par}
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+
+\seccion{01-introduccion}
+\seccion{02-hipotesis}
+\seccion{03-arquitectura}
+\seccion{04-dockerfile}
+\seccion{05-compose}
+\seccion{06-protocolo}
+\seccion{07-resultados}
+\seccion{08-discusion}
+\seccion{09-conclusiones}
+\seccion{10-aportes}
+\seccion{11-declaracion-ia}
+
+\printbibliography[heading=bibintoc,title={Referencias}]
+
+\end{document}

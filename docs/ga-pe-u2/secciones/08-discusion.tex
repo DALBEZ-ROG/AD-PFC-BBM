@@ -1,0 +1,43 @@
+\section{Discusión}
+
+\subsection{B1}
+
+H1a se cumple con margen: esperábamos al menos un 50~\% menos y salió un 83,7~\%. Casi todo el peso de la
+imagen de una etapa viene de la base \texttt{python:3.12.16-bookworm}, que trae compiladores, cabeceras y
+herramientas que el servicio no usa para correr. Las librerías del servicio son las mismas en las dos
+imágenes.
+
+H1b no se cumple del todo. Esperábamos tiempos parecidos sin caché, pero la multietapa tardó unos 2,6~s
+más, un 21~\% más. La razón es que hace más trabajo: después de instalar las dependencias arma una segunda
+etapa y copia el entorno virtual. Es un costo que se paga solo en la primera construcción, porque H1c sí se
+cumple: con caché las dos tardan poco más de un segundo y la diferencia entre ellas es de 0,05~s. Eso pasa
+porque el Dockerfile copia \texttt{requirements.txt} e instala antes de copiar el código, y cambiar una
+línea de \texttt{app/} solo invalida las últimas capas.
+
+H1d también se cumple: las dos variantes quedan \emph{healthy} en 1,59~s. El arranque depende de Uvicorn
+y de la conexión a la base, que son iguales en las dos.
+
+En la práctica, la multietapa gana: la imagen ocupa seis veces menos, tarda lo mismo en arrancar y, en el
+caso común de cambiar el código, se construye igual de rápido. Con menos paquetes instalados hay también
+menos cosas que actualizar o que puedan tener vulnerabilidades.
+
+\seccion{08b-discusion-b2}
+\seccion{08c-discusion-b3}
+
+\subsection{Amenazas a la validez}
+
+\begin{itemize}
+  \item \textbf{Pocas repeticiones.} B1 tiene tres repeticiones por variante y B2 cinco. Alcanzan para ver
+    diferencias grandes, como la del tamaño, pero no para afirmar que la diferencia de 2,6~s sin caché sea
+    estable. Las construcciones de la de una etapa variaron entre 10,40 y 13,54~s.
+  \item \textbf{Caché de las imágenes base.} \texttt{--no-cache} no vuelve a descargar las imágenes base,
+    que ya estaban en la máquina. Si se descargaran, la multietapa bajaría dos imágenes base y la
+    diferencia sería otra.
+  \item \textbf{Una sola máquina por experimento.} Cada experimento se corrió en una sola computadora.
+    Otra máquina, otra conexión a internet o otra memoria asignada a WSL pueden dar otros tiempos. Las
+    cifras valen para esas máquinas, no en general.
+  \item \textbf{Otros programas abiertos.} Las laptops tenían otros programas abiertos mientras se medía,
+    como el navegador y el editor. Eso puede sumar ruido a los tiempos.
+  \item \textbf{Docker Desktop sobre WSL~2.} En Windows, Docker corre dentro de una máquina virtual. En un
+    servidor Linux sin esa capa los tiempos serían menores.
+\end{itemize}

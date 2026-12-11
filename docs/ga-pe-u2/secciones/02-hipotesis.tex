@@ -1,0 +1,27 @@
+\section{Hipótesis}
+
+Cada responsable escribió sus hipótesis antes de medir. Quedaron en el repositorio con fecha: las de B1 en
+\texttt{BITACORA.md} (10 de diciembre) y las de B2 en la cabecera de \texttt{experimentos/b2\_recuperacion.py}.
+
+\subsection{B1: una etapa frente a multietapa}
+
+\begin{description}
+  \item[H1a.] La imagen multietapa pesa al menos un 50~\% menos que la de una sola etapa, porque solo
+    lleva Python \emph{slim} y las librerías ya instaladas, sin compiladores.
+  \item[H1b.] Sin caché, las dos tardan parecido en construirse, porque instalan las mismas dependencias.
+  \item[H1c.] Con caché, después de cambiar una línea del código, las dos se reconstruyen en pocos
+    segundos, porque solo se repite la copia de \texttt{app/}.
+  \item[H1d.] Las dos tardan lo mismo en quedar \emph{healthy}, porque ejecutan el mismo código.
+\end{description}
+
+\subsection{B2: recuperación ante fallos}
+
+\begin{description}
+  \item[H2a.] Con la base detenida, el API responde un error 500 con el código \texttt{ERROR\_INTERNO} en
+    menos de 5~s, en lugar de quedarse colgado. Como el \texttt{HEALTHCHECK} pregunta cada 10~s y marca el
+    contenedor después de 3 fallos, el contenedor se ve \emph{unhealthy} en menos de 40~s.
+  \item[H2b.] Cuando muere el proceso del servicio, la política \texttt{restart: unless-stopped} lo vuelve
+    a levantar y queda \emph{healthy} otra vez en menos de 15~s en promedio.
+\end{description}
+
+\seccion{02b-hipotesis-b3}

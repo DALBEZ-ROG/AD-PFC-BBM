@@ -1,0 +1,58 @@
+\section{El \texttt{docker-compose.yml}}
+
+El Listado~\ref{lst:compose} levanta los tres servicios, cada uno en su propio contenedor y con un solo
+proceso. Karabey Aksakalli et al.\ revisaron la literatura sobre patrones de despliegue y de comunicación
+de microservicios, y concluyen que decidir cómo se despliegan y cómo se comunican pesa tanto como decidir
+cómo se divide el sistema \cite{KarabeyAksakalli2021}.
+
+\lstinputlisting[caption={\texttt{docker-compose.yml}}, label={lst:compose}]{../../docker-compose.yml}
+
+\begin{xltabular}{\textwidth}{@{}l X@{}}
+  \caption{Qué hace cada parte del \texttt{docker-compose.yml}.}\label{tab:compose}\\
+  \toprule
+  \textbf{Líneas} & \textbf{Qué hace y por qué} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{Líneas} & \textbf{Qué hace y por qué} \\
+  \midrule
+  \endhead
+  1 & Fija el nombre del proyecto en \texttt{pfc-bbm}. Así las redes y volúmenes se llaman igual en
+      cualquier carpeta donde se clone, y los scripts de los experimentos los encuentran. \\
+  4--6 & El servicio \texttt{solicitudes} se construye con el Dockerfile de \texttt{src/solicitudes-api} y
+      la imagen se etiqueta \texttt{pfc-bbm/solicitudes-api:1.0}. \\
+  7--13 & Las variables del servicio. El host de la base es el nombre del otro servicio,
+      \texttt{bd-solicitudes}, y no una IP. Las credenciales y el secreto del JWT salen del \texttt{.env}
+      con \texttt{\$\{...\}}: en el compose no hay ningún secreto escrito. \\
+  14--15 & Publica el puerto 8000 del contenedor en el puerto \texttt{PUERTO\_API} de la máquina (8080
+      en \texttt{.env.example}). \\
+  16--18 & El servicio no arranca hasta que la base pasa su \emph{healthcheck}. Sin esto, el servicio
+      podría arrancar antes de que PostgreSQL acepte conexiones. \\
+  19 & \texttt{restart: unless-stopped}: si el proceso muere, Docker lo vuelve a levantar. Solo deja de
+      hacerlo si alguien detiene el contenedor a mano. Es lo que mide B2. \\
+  20--21 & El servicio está solo en la red \texttt{backend}. \\
+  23--28 & La base usa \texttt{postgres:17.12-alpine3.25}, con versión fija. Las variables también salen
+      del \texttt{.env}. \\
+  29--31 & Dos montajes. El volumen con nombre \texttt{datos-solicitudes} guarda los datos, que
+      sobreviven a \texttt{docker compose down}. La carpeta \texttt{sql/} se monta en solo lectura en
+      \texttt{/docker-entrypoint-initdb.d}: PostgreSQL ejecuta ese esquema la primera vez que arranca con
+      el volumen vacío. \\
+  32--36 & El \emph{healthcheck} de la base corre \texttt{pg\_isready} cada 5~s. El \texttt{\$\$} hace que
+      Compose deje pasar el \texttt{\$} y la variable se lea dentro del contenedor. \\
+  37--39 & La base se reinicia sola y está solo en \texttt{backend}. No publica el puerto 5432: desde fuera
+      no se llega a ella. \\
+  41--50 & Portainer publica su panel en \texttt{PUERTO\_PORTAINER} (9443). Monta el socket de Docker para
+      ver y manejar los contenedores, y guarda su configuración en \texttt{datos-portainer}. Está en otra
+      red, \texttt{monitoreo}, porque no necesita hablar con el servicio ni con la base. \\
+  52--58 & Declara las dos redes y los dos volúmenes. Docker crea las redes como \emph{bridge}, con su
+      propio DNS interno. \\
+  \bottomrule
+\end{xltabular}
+
+\subsection{Configuración y secretos}
+
+Toda la configuración sale del archivo \texttt{.env}, que está en \texttt{.gitignore} y nunca se subió.
+Al repositorio va \texttt{.env.example} con valores de ejemplo y los mismos nombres de variables. Para
+levantar el sistema basta copiarlo como \texttt{.env} y, de preferencia, cambiar
+\texttt{POSTGRES\_PASSWORD} y \texttt{JWT\_SECRETO}. Ni el código, ni el Dockerfile, ni el compose tienen
+contraseñas escritas.
