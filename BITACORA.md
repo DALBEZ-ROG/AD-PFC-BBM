@@ -35,3 +35,22 @@ Por mi parte, corregí el formato de la HU-01 y dejé claro que la Ing. Nancy Ro
 ### Domingo 22 de noviembre de 2026
 
 A las 11:00 nos reunimos por Zoom los cuatro integrantes: Dariem Benites, Jilmar Cedeño, Mario Castro y yo, Steven Pozo. En esta reunión grabamos el video final del proyecto y logramos terminarlo.
+
+## GA-PE-U2: contenerización del microservicio (equipo BBM)
+
+### Miércoles 9 de diciembre de 2026
+
+Dariem Benites. Repartimos el trabajo: yo hago el microservicio, el Dockerfile, el docker-compose y el experimento B1; Erwin hace la colección de Postman y el B2; Elian hace el gateway Nginx, el B3 y el script de análisis.
+
+Con ayuda de Claude armé el servicio de Solicitudes en FastAPI con cuatro rutas del contrato de la TL-03, el Dockerfile multietapa, el de una sola etapa y el compose con la base y Portainer. Lo levanté desde una copia limpia y probé las rutas. También hice la carátula.
+
+### Jueves 10 de diciembre de 2026
+
+Dariem Benites. Antes de medir el B1 escribí las hipótesis:
+
+- H1a. La imagen multietapa pesa al menos un 50 % menos que la de una sola etapa, porque solo lleva Python slim y las librerías instaladas, sin compiladores.
+- H1b. Sin caché, las dos tardan parecido en construirse, porque las dos instalan las mismas dependencias.
+- H1c. Con caché, después de cambiar una línea del código, las dos se reconstruyen en pocos segundos, porque solo se repite la copia de `app/`.
+- H1d. Las dos tardan lo mismo en quedar healthy, porque ejecutan el mismo código.
+
+Problema resuelto: el PDF de ejemplo del reporte de URKUND se guardaba en Git como texto y cambiaba al clonarlo en Windows. Agregué un `.gitattributes` para que los PDF y las imágenes se traten como binarios.
