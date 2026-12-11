@@ -1,0 +1,80 @@
+\section{Arquitectura del despliegue}
+
+La figura~\ref{fig:despliegue} muestra los contenedores, las redes y los volúmenes que levanta el
+\texttt{docker-compose.yml}. El servicio y su base comparten la red \texttt{backend}, y la base no publica
+ningún puerto en la máquina: solo el servicio puede hablar con ella. Portainer está aparte, en la red
+\texttt{monitoreo}, y ve los demás contenedores por el socket de Docker, no por la red. Cada servicio tiene
+su propia base, como recomienda el patrón de base de datos por servicio \cite{Newman2021}.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+      font=\small,
+      contenedor/.style={draw, rounded corners, fill=blue!8, minimum width=3.6cm, minimum height=1.2cm, align=center},
+      volumen/.style={draw, cylinder, shape border rotate=90, aspect=0.25, fill=orange!15, minimum width=2.6cm, minimum height=1.1cm, align=center},
+      red/.style={draw, dashed, rounded corners, inner sep=0.35cm},
+      flecha/.style={-{Latex[length=2.5mm]}, thick},
+    ]
+    \node[contenedor] (api) {\textbf{solicitudes}\\\footnotesize FastAPI, puerto 8000};
+    \node[contenedor, right=2.2cm of api] (bd) {\textbf{bd-solicitudes}\\\footnotesize PostgreSQL 17, puerto 5432};
+    \node[volumen, below=1.1cm of bd] (vbd) {datos-\\solicitudes};
+    \node[red, fit=(api)(bd), label={[font=\footnotesize]above:red \texttt{backend}}] (backend) {};
+
+    \node[contenedor, below=2.9cm of api] (port) {\textbf{portainer}\\\footnotesize puerto 9443};
+    \node[red, fit=(port), label={[font=\footnotesize]below:red \texttt{monitoreo}}] (monitoreo) {};
+    \node[volumen, left=1.3cm of port] (vport) {datos-\\portainer};
+    \node[draw, fill=gray!15, right=1.3cm of port, align=center, minimum height=1cm] (sock) {\footnotesize socket de Docker\\\footnotesize \texttt{/var/run/docker.sock}};
+
+    \node[draw, fill=green!10, left=1.6cm of api, align=center, minimum height=1.2cm] (cliente) {\textbf{Cliente}\\\footnotesize Postman, \texttt{ab}};
+
+    \draw[flecha] (cliente) -- node[above, font=\footnotesize]{:8080} (api);
+    \draw[flecha] (api) -- node[above, font=\footnotesize]{SQL} (bd);
+    \draw[flecha] (bd) -- (vbd);
+    \draw[flecha] (port) -- (vport);
+    \draw[flecha] (port) -- (sock);
+    \draw[flecha, dotted] (api.south) ++(0,-0.35) -- node[right, font=\footnotesize, align=left]{\texttt{depends\_on}:\\\texttt{service\_healthy}} ++(0,-0.9);
+  \end{tikzpicture}
+  \caption{Contenedores, redes y volúmenes del \texttt{docker-compose.yml}. Las líneas punteadas encierran
+    cada red de Docker y los cilindros son volúmenes con nombre.}
+  \label{fig:despliegue}
+\end{figure}
+
+\seccion{03b-gateway}
+
+\subsection{Transparencias de distribución}
+
+Un sistema distribuido debería ocultar al cliente dónde y cómo corren sus partes. Revisamos qué
+transparencias logra este despliegue y cuáles no:
+
+\begin{itemize}
+  \item \textbf{Acceso.} El cliente usa la misma interfaz REST sin importar en qué contenedor corre el
+    servicio. Postman habla con \texttt{localhost:8080} y no sabe que detrás hay un contenedor.
+  \item \textbf{Ubicación.} El servicio busca la base por el nombre \texttt{bd-solicitudes}, no por su IP.
+    El DNS interno de Docker resuelve ese nombre. En la captura de Portainer la base tenía la IP
+    172.21.0.2, pero esa IP cambia cada vez que se recrea el contenedor y el código no se entera.
+  \item \textbf{Reubicación.} Por la misma razón, si \texttt{docker compose up} recrea el contenedor de la
+    base, el servicio sigue funcionando sin cambiar su configuración. Los datos no se pierden porque viven
+    en el volumen \texttt{datos-solicitudes} y no dentro del contenedor.
+  \item \textbf{Replicación.} Con el gateway Nginx y tres réplicas del servicio, el cliente sigue usando
+    una sola dirección y no sabe cuál réplica le respondió. Esto se mide en B3.
+  \item \textbf{Fallos.} Es la transparencia que se cumple solo en parte. Si muere el proceso del
+    servicio, Docker lo levanta solo y el cliente apenas nota unos segundos de corte. Si se cae la base,
+    el cliente sí lo nota: recibe un 500 con \texttt{ERROR\_INTERNO}. Esto se mide en B2.
+\end{itemize}
+
+\subsection{Escalado y disponibilidad}
+
+Escalar el servicio horizontalmente no lo vuelve más disponible por sí solo. Tres réplicas del servicio
+reparten la carga y, si una muere, las otras dos siguen atendiendo. Pero las tres dependen de una única
+base de datos: si \texttt{bd-solicitudes} se cae, se caen las tres a la vez. La base es el punto único de
+fallo de este despliegue. Más réplicas tampoco son siempre más rápidas: Blinowski et al.\ compararon
+monolitos y microservicios en varios entornos y encontraron que, en una sola máquina, el monolito rindió
+mejor, y que pasar de cierto número de instancias empeoró el rendimiento \cite{Blinowski2022}. Nuestras
+tres réplicas corren en la misma laptop, así que esperamos un efecto parecido en B3. Al Qassem et al.\
+revisaron marcos para microservicios en contenedores que buscan usar bien los recursos con escalado
+automático según la carga \cite{AlQassem2024}. En esta práctica el número de réplicas
+se fija a mano con \texttt{--scale}. Sobre la detección de
+fallos, Flora et al.\ inyectaron fallos en microservicios sobre Kubernetes y vieron que las sondas de salud
+no detectan todos los problemas, por ejemplo el envejecimiento con consumo creciente de recursos
+\cite{Flora2022}. Nuestro \texttt{HEALTHCHECK} se parece a esas sondas: solo revisa que \texttt{/salud}
+responda y que la base conteste.

@@ -1,0 +1,48 @@
+\section{Protocolo y entorno}
+
+Cada experimento lo corrió su responsable en su propia computadora, con un script de
+\texttt{experimentos/}. Los scripts escriben un CSV en \texttt{data/} y recalculan
+\texttt{data/SHA256SUMS}. Los CSV no se tocaron a mano. Para comprobarlo:
+\texttt{cd data \&\& sha256sum -c SHA256SUMS}. El entorno de cada máquina quedó en un archivo de texto en
+\texttt{data/}.
+
+\subsection{B1: una etapa frente a multietapa}
+
+\textbf{Responsable y entorno.} Dariem Benites, el 10 de diciembre de 2026 entre las 22:18 y las 22:20, en
+su laptop ROG-STRIX-G18 (\texttt{data/entorno-b1-dari.txt}): Windows~11 Home 10.0.26300, AMD Ryzen~9
+8940HX con 16 núcleos y 32 hilos, 15,2~GB de RAM, Docker Engine 29.10.1 sobre WSL~2 con 7,4~GB asignados,
+Docker Compose 5.8.1 y Python 3.13.17 para el script.
+
+\textbf{Procedimiento.} \texttt{experimentos/b1\_multietapa.py} hace tres repeticiones. En cada una, y para
+cada variante (\texttt{Dockerfile.una-etapa} y \texttt{Dockerfile}):
+
+\begin{enumerate}
+  \item Construye la imagen con \texttt{docker build --no-cache} y mide el tiempo.
+  \item Cambia una línea de \texttt{app/version.py}, vuelve a construir con caché y mide el tiempo. Así se
+    simula el caso común de cambiar el código sin tocar las dependencias.
+  \item Lee el tamaño de la imagen con \texttt{docker image inspect}.
+  \item Arranca un contenedor con esa imagen, conectado a la base de la red \texttt{pfc-bbm\_backend}, y
+    mide cuánto tarda en pasar a \emph{healthy}. Revisa el estado cada 0,2~s.
+\end{enumerate}
+
+Las variantes se alternan dentro de cada repetición para que ninguna corra siempre con la máquina más
+caliente o más fría.
+
+\subsection{B2: recuperación ante fallos}
+
+\textbf{Responsable.} Erwin Bueno, en su computadora.
+
+\textbf{Procedimiento.} \texttt{experimentos/b2\_recuperacion.py} hace cinco repeticiones, con el sistema
+levantado. En cada una:
+
+\begin{enumerate}
+  \item Detiene \texttt{bd-solicitudes} con \texttt{docker compose stop}.
+  \item Hace una petición \texttt{GET /api/v1/solicitudes} con un token de coordinador y guarda el código
+    HTTP, el código de error y cuánto tardó la respuesta.
+  \item Mide cuánto tarda el contenedor del servicio en verse \emph{unhealthy}.
+  \item Levanta la base otra vez y mide cuánto tarda el API en volver a responder 200.
+  \item Con todo sano otra vez, manda \texttt{SIGTERM} al proceso 1 del contenedor del servicio. Mide
+    cuánto pasa hasta que Docker lo reinicia y queda \emph{healthy}.
+\end{enumerate}
+
+\seccion{06b-protocolo-b3}

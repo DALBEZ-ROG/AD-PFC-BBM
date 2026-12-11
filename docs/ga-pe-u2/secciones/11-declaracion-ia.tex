@@ -1,0 +1,41 @@
+\section{Declaración de uso de inteligencia artificial}
+
+\textbf{Herramienta.} Claude, de Anthropic, en la aplicación Claude Code para Windows, con el modelo
+Claude Opus 5.5. La usó Dariem Benites entre el 9 y el 12 de diciembre de 2026.
+
+\textbf{Para qué se usó.}
+
+\begin{itemize}
+  \item \textbf{Código.} Claude escribió el microservicio (\texttt{src/solicitudes-api/app/}), el esquema
+    SQL, los dos Dockerfile, el \texttt{.dockerignore}, el \texttt{docker-compose.yml}, el
+    \texttt{.env.example} y el \texttt{.gitattributes}.
+  \item \textbf{Scripts y archivos para el equipo.} Claude escribió los scripts de B1, B2 y B3, el script
+    de análisis, la configuración de Nginx y la colección de Postman actualizada. Se los entregamos a
+    Erwin y Elian con instrucciones, para que los revisaran y los corrieran en su computadora. Erwin
+    agregó el objetivo y las hipótesis en la cabecera del script de B2.
+  \item \textbf{Ejecución de B1.} A pedido de Dariem, Claude corrió el B1 en la laptop de Dariem y tomó
+    las capturas de pantalla de esa laptop (compose, terminal de B1, tamaños de las imágenes y Portainer).
+    Es una ejecución real en esa máquina: los datos salen tal cual del script. El usuario administrador de
+    Portainer lo creó Dariem.
+  \item \textbf{Documentación.} Claude redactó este informe, la sección de GA-PE-U2 del
+    \texttt{README.md}, las entradas de Dariem en \texttt{BITACORA.md} y la carátula. Escribió también
+    los mensajes de los commits de Dariem e hizo esos commits y los \emph{push} desde su cuenta, a pedido
+    suyo.
+  \item \textbf{Referencias.} Claude propuso las referencias a partir de las que el equipo BCCP usó en
+    TA-PFC-E2.
+\end{itemize}
+
+\textbf{Cómo se verificó.}
+
+\begin{itemize}
+  \item El servicio se probó con 19 casos propios y con la colección de Postman (18 de 18 pruebas). El
+    11 de diciembre se probó desde un clon limpio de GitHub siguiendo el README.
+  \item Los datos de B1 se comprobaron con \texttt{sha256sum -c}. Las cifras del texto se calcularon desde
+    el CSV.
+  \item Los autores, el año, el título, la revista, el volumen y las páginas de cada artículo se
+    compararon con los datos de su DOI en Crossref. Lo que el informe dice de cada artículo se comparó
+    con su resumen; dos frases se corrigieron porque no coincidían.
+  \item Dariem leyó el código, el Dockerfile, el compose y este informe, y los puede explicar.
+\end{itemize}
+
+\seccion{11b-declaracion-ia-equipo}

@@ -1,0 +1,58 @@
+\section{Dockerfile multietapa}
+
+El Listado~\ref{lst:dockerfile} es el Dockerfile del servicio. Tiene dos etapas: la primera instala las
+dependencias en una imagen completa de Debian y la segunda copia solo el resultado a una imagen
+\emph{slim}. La idea es que la imagen que se ejecuta lleve solo lo necesario para correr el servicio.
+
+\lstinputlisting[caption={\texttt{src/solicitudes-api/Dockerfile}}, label={lst:dockerfile}]{../../src/solicitudes-api/Dockerfile}
+
+\begin{xltabular}{\textwidth}{@{}l X@{}}
+  \caption{Qué hace cada línea del Dockerfile.}\label{tab:dockerfile}\\
+  \toprule
+  \textbf{Línea} & \textbf{Qué hace y por qué} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{Línea} & \textbf{Qué hace y por qué} \\
+  \midrule
+  \endhead
+  1 & Empieza la etapa \texttt{construccion} con \texttt{python:3.12.16-bookworm}. Es la imagen completa,
+      con compiladores por si alguna librería los necesita. La versión va fija para que la imagen salga
+      igual hoy y dentro de un mes. \\
+  2--3 & Crea un entorno virtual en \texttt{/opt/venv} y lo pone primero en el \texttt{PATH}. Así todo lo
+      que se instale queda en una sola carpeta que luego se puede copiar entera. \\
+  4--5 & Copia solo \texttt{requirements.txt} e instala las dependencias. Va antes del código a propósito:
+      si cambia el código pero no las dependencias, Docker reutiliza esta capa de la caché. Eso es lo que
+      mide la construcción con caché de B1. \texttt{--no-cache-dir} evita guardar los paquetes
+      descargados. \\
+  7 & Empieza la etapa final con \texttt{python:3.12.16-slim-bookworm}, que no trae compiladores ni
+      herramientas de desarrollo. \\
+  8--10 & Pone el entorno virtual en el \texttt{PATH}. \texttt{PYTHONDONTWRITEBYTECODE} evita escribir
+      archivos \texttt{.pyc} y \texttt{PYTHONUNBUFFERED} hace que los registros salgan de inmediato en
+      \texttt{docker logs}. \\
+  11 & Crea el usuario \texttt{servicio} con UID 1000, para no ejecutar el servicio como \texttt{root}. Si
+      alguien aprovechara una falla del servicio, no tendría permisos de administrador dentro del
+      contenedor. \\
+  12 & Fija \texttt{/app} como carpeta de trabajo. \\
+  13 & Copia el entorno virtual ya armado desde la etapa \texttt{construccion}. Es la única cosa que pasa
+      de una etapa a otra. \\
+  14 & Copia el código. El \texttt{.dockerignore} deja fuera \texttt{\_\_pycache\_\_}, \texttt{.venv},
+      \texttt{.env}, la carpeta \texttt{sql/} y los propios Dockerfile, para que no entren secretos ni
+      archivos que no se usan. \\
+  15 & Cambia al usuario \texttt{servicio}. Desde aquí todo corre sin privilegios. \\
+  16 & Documenta que el servicio escucha en el puerto 8000. No publica nada: eso lo hace el compose. \\
+  17--18 & El \texttt{HEALTHCHECK} pide \texttt{/salud} cada 10~s, con 3~s de límite y 3 intentos antes de
+      marcar \emph{unhealthy}. Durante los primeros 30~s pregunta cada segundo
+      (\texttt{--start-interval=1s}), así el contenedor se ve \emph{healthy} apenas arranca. Usa Python
+      porque la imagen \emph{slim} no trae \texttt{curl}. \texttt{/salud} consulta la base, así que el
+      contenedor también se marca \emph{unhealthy} cuando la base no responde. \\
+  19 & Arranca Uvicorn con la aplicación FastAPI en \texttt{0.0.0.0:8000}, para que acepte conexiones de
+      fuera del contenedor. Va en forma de lista para que Uvicorn sea el proceso 1 y reciba las señales de
+      Docker. \\
+  \bottomrule
+\end{xltabular}
+
+Para B1 hicimos \texttt{Dockerfile.una-etapa}. Es el mismo archivo con una sola etapa:
+\texttt{python:3.12.16-bookworm} instala las dependencias y corre el servicio en la misma imagen. El
+código, el usuario, el \emph{healthcheck} y el comando son iguales, así que la única diferencia entre las
+dos variantes es la imagen base de ejecución.
