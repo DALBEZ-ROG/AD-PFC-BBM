@@ -48,7 +48,7 @@
 \renewcommand{\lstlistingname}{Listado}
 
 \newcommand{\seccion}[1]{\IfFileExists{secciones/#1.tex}{\input{secciones/#1}}{}}
-\newcommand{\tabla}[1]{\IfFileExists{tablas/#1.tex}{\input{tablas/#1}}{}}
+\newcommand{\tabla}[2]{\IfFileExists{tablas/#1.tex}{\begin{table}[H]\centering\caption{#2}\label{tab:#1}\resizebox{\textwidth}{!}{\input{tablas/#1}}\end{table}}{}}
 
 \begin{document}
 
