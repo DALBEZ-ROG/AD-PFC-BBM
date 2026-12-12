@@ -1,0 +1,6 @@
+repeticion,fecha,api_estado_http,api_codigo,api_mensaje,api_latencia_s,segundos_hasta_unhealthy,salud_con_base_caida,segundos_api_vuelve,segundos_reinicio_hasta_healthy,reinicios_docker
+1,2026-12-11T22:57:40-05:00,500,ERROR_INTERNO,La base de datos no responde. Intente de nuevo en unos minutos,3.097,31.4,unhealthy,16.81,2.63,1
+2,2026-12-11T22:58:42-05:00,500,ERROR_INTERNO,La base de datos no responde. Intente de nuevo en unos minutos,3.008,27.88,unhealthy,18.85,2.64,2
+3,2026-12-11T22:59:32-05:00,500,ERROR_INTERNO,La base de datos no responde. Intente de nuevo en unos minutos,3.021,27.89,unhealthy,0.44,2.62,3
+4,2026-12-11T23:00:34-05:00,500,ERROR_INTERNO,La base de datos no responde. Intente de nuevo en unos minutos,3.028,27.98,unhealthy,16.98,2.58,4
+5,2026-12-11T23:01:24-05:00,500,ERROR_INTERNO,La base de datos no responde. Intente de nuevo en unos minutos,3.009,28.16,unhealthy,2.71,2.56,5

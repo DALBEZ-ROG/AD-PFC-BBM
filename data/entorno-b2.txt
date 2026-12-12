@@ -1,0 +1,2 @@
+Docker Desktop | CPUs 16 | RAM 7975546880 | Docker 29.9.3
+AMD Ryzen 7 7730U with Radeon Graphics
