@@ -1,0 +1,36 @@
+\subsection{B3: una réplica frente a tres}
+
+\tabla{b3}
+
+Con una réplica, la latencia media fue de 171,21~ms (entre 168,08 y 173,07~ms) y el servicio atendió
+116,84 peticiones por segundo. Con tres réplicas, la media bajó a 81,44~ms (entre 78,15 y 86,83~ms) y
+subió a 246,11 peticiones por segundo. La media bajó un 52,4~\% y el rendimiento se multiplicó por 2,11.
+
+El percentil 95 se movió al revés: subió de 219~ms con una réplica a 242~ms con tres, y con tres réplicas
+varió más entre repeticiones (de 231 a 262~ms). En las seis corridas no hubo ningún error: las 6000
+peticiones medidas respondieron 200.
+
+\IfFileExists{../../analysis/graficos/b3.png}{%
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{b3.png}
+  \caption{B3: medias y desviación estándar de las tres repeticiones.}
+  \label{fig:b3}
+\end{figure}}{}
+
+\begin{figure}[H]
+  \centering
+  \IfFileExists{../../evidencias/capturas/ga-pe-u2/elian-tres-replicas.png}{%
+    \includegraphics[width=\textwidth,trim=0 430 0 26,clip]{elian-tres-replicas.png}}{}
+  \caption{Las tres réplicas de \texttt{solicitudes} \emph{healthy} detrás del gateway, en la computadora
+    de Elian Mendoza.}
+  \label{fig:replicas}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \IfFileExists{../../evidencias/capturas/ga-pe-u2/elian-b3-carga.png}{%
+    \includegraphics[width=\textwidth,trim=0 60 0 30,clip]{elian-b3-carga.png}}{}
+  \caption{Corrida de B3 en la computadora de Elian Mendoza, con usuario, máquina, fecha y hora.}
+  \label{fig:b3carga}
+\end{figure}

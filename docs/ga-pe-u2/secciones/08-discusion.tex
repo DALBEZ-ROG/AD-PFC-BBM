@@ -27,7 +27,7 @@ menos cosas que actualizar o que puedan tener vulnerabilidades.
 \subsection{Amenazas a la validez}
 
 \begin{itemize}
-  \item \textbf{Pocas repeticiones.} B1 tiene tres repeticiones por variante y B2 cinco. Alcanzan para ver
+  \item \textbf{Pocas repeticiones.} B1 y B3 tienen tres repeticiones por variante y B2 cinco. Alcanzan para ver
     diferencias grandes, como la del tamaño, pero no para afirmar que la diferencia de 2,6~s sin caché sea
     estable. Las construcciones de la de una etapa variaron entre 10,40 y 13,54~s.
   \item \textbf{Caché de las imágenes base.} \texttt{--no-cache} no vuelve a descargar las imágenes base,
@@ -36,8 +36,11 @@ menos cosas que actualizar o que puedan tener vulnerabilidades.
   \item \textbf{Una sola máquina por experimento.} Cada experimento se corrió en una sola computadora.
     Otra máquina, otra conexión a internet o otra memoria asignada a WSL pueden dar otros tiempos. Las
     cifras valen para esas máquinas, no en general.
-  \item \textbf{Otros programas abiertos.} Las laptops tenían otros programas abiertos mientras se medía,
-    como el navegador y el editor. Eso puede sumar ruido a los tiempos.
+  \item \textbf{Otros programas abiertos.} Durante B1, en la laptop de Dariem estaban abiertos el
+    navegador y otras aplicaciones. Eso puede sumar ruido a los tiempos.
+  \item \textbf{Carga y servicio en la misma máquina.} En B3, \texttt{ab} corrió en la misma computadora
+    que el gateway, las réplicas y la base, y compitió con ellos por la CPU. Con el generador de carga en
+    otra máquina, las cifras serían otras.
   \item \textbf{Docker Desktop sobre WSL~2.} En Windows, Docker corre dentro de una máquina virtual. En un
     servidor Linux sin esa capa los tiempos serían menores.
 \end{itemize}

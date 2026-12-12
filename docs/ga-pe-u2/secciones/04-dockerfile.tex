@@ -40,7 +40,7 @@ dependencias en una imagen completa de Debian y la segunda copia solo el resulta
       \texttt{.env}, la carpeta \texttt{sql/} y los propios Dockerfile, para que no entren secretos ni
       archivos que no se usan. \\
   15 & Cambia al usuario \texttt{servicio}. Desde aquí todo corre sin privilegios. \\
-  16 & Documenta que el servicio escucha en el puerto 8000. No publica nada: eso lo hace el compose. \\
+  16 & Documenta que el servicio escucha en el puerto 8000. No publica nada en la máquina: en el compose solo el gateway llega a ese puerto. \\
   17--18 & El \texttt{HEALTHCHECK} pide \texttt{/salud} cada 10~s, con 3~s de límite y 3 intentos antes de
       marcar \emph{unhealthy}. Durante los primeros 30~s pregunta cada segundo
       (\texttt{--start-interval=1s}), así el contenedor se ve \emph{healthy} apenas arranca. Usa Python

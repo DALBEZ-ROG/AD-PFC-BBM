@@ -1,0 +1,18 @@
+\subsection{B3}
+
+Tres réplicas no dieron el triple de rendimiento, sino 2,11 veces. Hay tres razones que lo explican. Las
+tres réplicas, la base, Nginx y \texttt{ab} corrieron en la misma computadora y se repartieron sus 12 CPU.
+Las tres réplicas consultan la misma base, que sigue siendo una sola. Cada réplica corre un único proceso
+de Uvicorn. Esto coincide con lo que reportan Blinowski et al.: en una sola máquina, sumar instancias rinde
+menos de lo esperado \cite{Blinowski2022}.
+
+La subida del percentil 95 muestra que escalar mejoró el caso típico, pero no el peor. Nginx reparte las
+peticiones por turnos sin mirar cuán ocupada está cada réplica, así que una petición puede caer en una
+réplica que todavía atiende otras. Con 1000 peticiones, el percentil 95 depende de las 50 más lentas, y por
+eso varió tanto entre repeticiones. Para afirmar que el p95 empeora de verdad harían falta más
+repeticiones.
+
+B3 mide rendimiento, no disponibilidad. No se apagó ninguna réplica durante la carga, así que no muestra
+qué pasa con las peticiones en curso si una réplica muere. La relación con la disponibilidad está en la
+sección~\ref{sec:escalado}: con tres réplicas, la caída de una deja otras dos atendiendo, pero la base sigue
+siendo el punto único de fallo.

@@ -1,0 +1,24 @@
+\subsection{B3: una réplica frente a tres}
+
+\textbf{Responsable y entorno.} Elian Mendoza, el 10 de diciembre de 2026 entre las 21:09 y las 21:11, en
+su computadora DESKTOP-7PPDV1J (\texttt{data/entorno-b3.txt}): AMD Ryzen~5 7535HS, Docker Desktop
+con Docker Engine 29.4.3, 12 CPU y 7,4~GB asignados a la máquina virtual de Docker.
+
+\textbf{Procedimiento.} \texttt{experimentos/b3\_escalado.py}, con el sistema levantado:
+
+\begin{enumerate}
+  \item Deja 20 solicitudes en la base, para que la consulta de la prueba devuelva siempre una página
+    completa.
+  \item Escala el servicio con \texttt{docker compose up -d --scale solicitudes=N}, espera a que las
+    \texttt{N} réplicas estén \emph{healthy} y reinicia el gateway para que Nginx vea las réplicas.
+  \item Manda 100 peticiones de calentamiento, que no se guardan.
+  \item Hace tres repeticiones con ApacheBench (\texttt{ab}, de la imagen \texttt{httpd:2.4.72-alpine3.25}):
+    1000 peticiones con 20 clientes a la vez contra
+    \texttt{GET} \path{/api/v1/solicitudes?periodo=SPA-2026-2027&tamano=20}, con un token de coordinador.
+    \texttt{ab} corre en un contenedor de la red \texttt{frontend} y le pega al gateway, igual que lo
+    haría un cliente. Deja 5~s entre repeticiones.
+  \item De la salida de \texttt{ab} guarda la latencia media, el percentil 95, las peticiones por segundo
+    y el porcentaje de errores, que suma las fallidas y las que no respondieron 2xx.
+\end{enumerate}
+
+Esto se hace primero con \texttt{N = 1} y luego con \texttt{N = 3}.
