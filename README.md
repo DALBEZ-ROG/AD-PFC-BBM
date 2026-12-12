@@ -38,13 +38,24 @@ si el servicio está sano.
 
 | Contenedor | Imagen | Para qué |
 |---|---|---|
-| `solicitudes` | `pfc-bbm/solicitudes-api:1.0`, construida con [`src/solicitudes-api/Dockerfile`](src/solicitudes-api/Dockerfile) | El microservicio, en el puerto `PUERTO_API` (8080 por defecto) |
+| `gateway` | `nginx:1.31.11-alpine3.24`, con [`gateway/nginx.conf`](gateway/nginx.conf) | Recibe las peticiones en el puerto `PUERTO_API` (8080 por defecto) y las reparte entre las réplicas del servicio |
+| `solicitudes` | `pfc-bbm/solicitudes-api:1.0`, construida con [`src/solicitudes-api/Dockerfile`](src/solicitudes-api/Dockerfile) | El microservicio. No publica puertos: se llega a él por el gateway |
 | `bd-solicitudes` | `postgres:17.12-alpine3.25` | La base del servicio. Sus datos quedan en el volumen `datos-solicitudes` |
 | `portainer` | `portainer/portainer-ce:2.45.5` | Panel para ver los contenedores, en https://localhost:9443 |
 
-El servicio y la base están en la red `backend`. Portainer está en la red `monitoreo`. El servicio
-arranca cuando la base ya responde (`depends_on` con `service_healthy`), y los tres se reinician solos si
-se caen (`restart: unless-stopped`).
+El gateway y el servicio están en la red `frontend`, y el servicio y la base en la red `backend`.
+Portainer está en la red `monitoreo`. El servicio arranca cuando la base ya responde y el gateway cuando
+el servicio ya responde (`depends_on` con `service_healthy`). Todos se reinician solos si se caen
+(`restart: unless-stopped`).
+
+Para correr tres réplicas del servicio:
+
+```powershell
+docker compose up -d --scale solicitudes=3
+docker compose restart gateway
+```
+
+Hay que reiniciar el gateway porque Nginx busca las réplicas solo cuando arranca.
 
 ### Requisitos
 
@@ -69,7 +80,8 @@ docker compose ps
 Antes de levantarlo, abre `.env` y cambia `POSTGRES_PASSWORD` y `JWT_SECRETO` por valores tuyos.
 El `.env` no se sube al repositorio, porque está en `.gitignore`.
 
-Al rato, `docker compose ps` muestra `bd-solicitudes` y `solicitudes` como `(healthy)`. Para revisarlo:
+Al rato, `docker compose ps` muestra `bd-solicitudes` y `solicitudes` como `(healthy)`. Para revisarlo
+a través del gateway:
 
 ```powershell
 curl.exe http://localhost:8080/salud
@@ -112,10 +124,13 @@ Para comprobar que no cambiaron, en Git Bash: `cd data && sha256sum -c SHA256SUM
 |---|---|---|---|
 | B1: una etapa contra multietapa | `python experimentos/b1_multietapa.py` | Tamaño de la imagen, construcción sin caché, construcción con caché después de cambiar una línea y tiempo hasta `healthy`. 3 repeticiones | Unos 3 min |
 | B2: recuperación ante fallos | `python experimentos/b2_recuperacion.py` | Qué responde el API con la base caída, cuánto tarda en verse `unhealthy` y cuánto tarda Docker en levantar el servicio cuando su proceso muere. 5 repeticiones | Unos 5 min |
+| B3: una réplica contra tres | `python experimentos/b3_escalado.py` | Latencia media, percentil 95, peticiones por segundo y % de errores con 1000 peticiones y 20 clientes a la vez, contra el gateway. 3 repeticiones con 1 réplica y 3 con 3 réplicas | Unos 3 min |
 
 B1 construye sus imágenes con los nombres `pfc-bbm/b1-una-etapa` y `pfc-bbm/b1-multietapa`, y cambia una
 línea de `src/solicitudes-api/app/version.py` que deja como estaba al terminar. B2 detiene la base y
-reinicia el servicio, así que no lo corras mientras pruebas con Postman.
+reinicia el servicio, así que no lo corras mientras pruebas con Postman. B3 usa ApacheBench desde la imagen
+`httpd:2.4.72-alpine3.25`, deja 20 solicitudes de prueba en la base y al terminar vuelve a dejar una sola
+réplica.
 
 ### Evidencias de GA-PE-U2
 
