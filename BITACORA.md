@@ -85,3 +85,26 @@ Los datos están en `data/b3_escalado.csv` y el entorno de la medición en `data
 ### Viernes 11 de diciembre de 2026
 
 Elian Mendoza. Problema resuelto: al unir mi rama con `main` hubo un conflicto en `data/SHA256SUMS`, porque Dari y yo habíamos subido cada uno el archivo con la huella de su propio CSV. Lo regeneré con las huellas de los dos CSV y fusioné mi PR #2.
+
+### Miércoles 9 y jueves 10 de diciembre de 2026
+
+Erwin Bueno. Subí la colección de Postman que preparó Dari, con pruebas del código de estado y de la estructura de cada respuesta, y la llamada sin token. La corrí en el Runner en mi PC y pasaron las 18 pruebas.
+
+Problema resuelto: la primera corrida falló en `PUT …/reporte-urkund` con 400 `REPORTE_INVALIDO`, aunque el PDF estaba bien. Postman no lee archivos fuera de su carpeta de trabajo y mandaba el campo vacío. Puse `docs/api` como carpeta de trabajo en la configuración de Postman, volví a adjuntar el PDF y pasó.
+
+El jueves subí el script del B2 con estas hipótesis, antes de correrlo:
+
+- H2a. Con la base detenida, el API responde 500 `ERROR_INTERNO` en menos de 5 s, sin quedarse colgado, y el contenedor queda `unhealthy` en menos de 40 s, porque el HEALTHCHECK revisa cada 10 s y falla tras 3 intentos.
+- H2b. Si muere el proceso del servicio, `restart: unless-stopped` lo levanta y queda `healthy` otra vez en menos de 15 s en promedio.
+
+### Viernes 11 de diciembre de 2026
+
+Erwin Bueno. Corrí el B2 en mi PC entre las 22:56 y las 23:01, con 5 repeticiones. Antes tomé a mano la captura de la caída, porque el script vuelve a levantar la base apenas el servicio queda `unhealthy` y no da tiempo de capturarla durante la corrida. Lo que salió frente a las hipótesis:
+
+- H2a se cumple. En las 5 repeticiones el API respondió 500 `ERROR_INTERNO` con el mensaje «La base de datos no responde», en 3,03 s en promedio. El servicio se vio `unhealthy` a los 28,66 s en promedio (entre 27,88 y 31,4 s).
+- H2b se cumple. Después de matar el proceso, Docker lo reinició y quedó `healthy` en 2,61 s en promedio (entre 2,56 y 2,64 s). El contador de reinicios de Docker subió de 1 a 5.
+- Algo que no estaba en las hipótesis: cuando la base vuelve, el API tarda bastante distinto en responder 200 otra vez, entre 0,44 y 18,85 s (11,16 s en promedio). Creemos que depende de en qué momento reintenta el pool de conexiones del servicio, pero no lo medimos.
+
+Problemas resueltos: Docker Desktop estaba cerrado y `docker compose` no conectaba; lo abrí y esperé a que el motor arrancara. Después `python` abría el acceso directo de la Microsoft Store en lugar de Python; corrí el script con el lanzador `py` (Python 3.13.7).
+
+Los datos están en `data/b2_recuperacion.csv`, su huella en `data/SHA256SUMS` y el entorno de la medición en `data/entorno-b2.txt`. Las huellas del B1 y del B3 siguen iguales.
