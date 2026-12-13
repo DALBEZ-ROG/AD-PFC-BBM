@@ -1,0 +1,55 @@
+\subsection{B2: recuperación ante fallos}
+
+B2 se corrió el 11 de diciembre de 2026 entre las 22:56 y las 23:01, en la computadora Ryzen7 de Erwin
+Bueno (\texttt{data/entorno-b2.txt}): AMD Ryzen~7 7730U, Docker Desktop con Docker Engine 29.9.3, 16 CPU
+y 7,4~GB asignados a la máquina virtual de Docker. El script corrió con Python 3.13.7.
+
+% Tabla pequeña: va sin \resizebox para que no se agrande al ancho de la página
+\IfFileExists{tablas/b2-respuestas.tex}{%
+\begin{table}[H]
+  \centering
+  \caption{B2: respuesta del API a \texttt{GET /api/v1/solicitudes} con la base detenida, en las cinco
+    repeticiones.}
+  \label{tab:b2-respuestas}
+  \input{tablas/b2-respuestas}
+\end{table}}{}
+
+\tabla{b2-tiempos}{B2: tiempos de las cinco repeticiones.}
+
+Con la base detenida, las cinco peticiones recibieron 500 con el código \texttt{ERROR\_INTERNO} y el
+mensaje «La base de datos no responde. Intente de nuevo en unos minutos». Ninguna se quedó colgada. La
+respuesta llegó en 3,03~s de media y entre la más rápida y la más lenta hubo menos de 0,1~s. El
+contenedor del servicio pasó a \emph{unhealthy} a los 28,66~s de media; cuatro repeticiones quedaron
+entre 27,88 y 28,16~s y la primera tardó 31,4~s.
+
+Cuando la base volvió, el API tardó en responder 200 otra vez entre 0,44 y 18,85~s, con 11,16~s de media.
+Fue la medida que más varió, con una desviación estándar de 8,82~s, casi tan grande como la media.
+
+Al matar el proceso del servicio, Docker lo reinició en las cinco repeticiones y el contenedor quedó
+\emph{healthy} en 2,61~s de media, entre 2,56 y 2,64~s. El contador de reinicios de Docker subió en uno
+por repetición, hasta llegar a 5.
+
+\IfFileExists{../../analysis/graficos/b2.png}{%
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{b2.png}
+  \caption{B2: tiempos de las cinco repeticiones.}
+  \label{fig:b2}
+\end{figure}}{}
+
+\begin{figure}[H]
+  \centering
+  \IfFileExists{../../evidencias/capturas/ga-pe-u2/erwin-b2-caida.png}{%
+    \includegraphics[width=\textwidth,trim=0 515 0 22,clip]{erwin-b2-caida.png}}{}
+  \caption{La base detenida (\texttt{Exited}) y el servicio \emph{unhealthy}, en la computadora de Erwin
+    Bueno, con usuario, máquina, fecha y hora. La captura se tomó a mano antes de correr el script.}
+  \label{fig:b2caida}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \IfFileExists{../../evidencias/capturas/ga-pe-u2/erwin-b2-terminal.png}{%
+    \includegraphics[width=\textwidth,trim=0 345 0 22,clip]{erwin-b2-terminal.png}}{}
+  \caption{Corrida de B2 en la computadora de Erwin Bueno, con las cinco repeticiones.}
+  \label{fig:b2terminal}
+\end{figure}
