@@ -108,3 +108,11 @@ Erwin Bueno. Corrí el B2 en mi PC entre las 22:56 y las 23:01, con 5 repeticion
 Problemas resueltos: Docker Desktop estaba cerrado y `docker compose` no conectaba; lo abrí y esperé a que el motor arrancara. Después `python` abría el acceso directo de la Microsoft Store en lugar de Python; corrí el script con el lanzador `py` (Python 3.13.7).
 
 Los datos están en `data/b2_recuperacion.csv`, su huella en `data/SHA256SUMS` y el entorno de la medición en `data/entorno-b2.txt`. Las huellas del B1 y del B3 siguen iguales.
+
+### Sábado 12 y domingo 13 de diciembre de 2026
+
+Erwin Bueno. El sábado escribí en el informe las secciones de resultados y discusión del B2 (`07b-resultados-b2.tex` y `08b-discusion-b2.tex`), con el entorno de mi PC, las tablas y el gráfico que generó el script de Elian y mis dos capturas.
+
+Problema resuelto: la tabla de respuestas del B2 tiene solo tres columnas y la macro `\tabla` la estiraba al ancho de la página, así que se veía enorme. La puse en un entorno `table` normal, sin `\resizebox`.
+
+El domingo revisé la redacción de todas las secciones del informe para que no sonaran a texto generado. No cambié datos, números, figuras ni referencias. De paso corregí tres cosas: el protocolo del B1 decía que las variantes se alternaban pero siempre iba primero la de una etapa, los resultados hablaban de tres contenedores cuando con el gateway son cuatro, y el entorno del B2 estaba en la sección de resultados y no en la de protocolo, como en B1 y B3. También actualicé la declaración de uso de IA y grabé mi parte del video: la colección de Postman corriendo en vivo y la caída y recuperación del servicio del B2.
