@@ -2,10 +2,10 @@
 
 \begin{itemize}
   \item El servicio de Solicitudes se levanta desde un clon del repositorio con un \texttt{.env} copiado de
-    \texttt{.env.example} y un solo comando. Cumple cuatro rutas del contrato y pasa las 18 pruebas de la
-    colección de Postman, incluida la llamada sin token, que recibe 401.
+    \texttt{.env.example} y un solo comando. Implementa cuatro rutas del contrato y pasa las 18 pruebas de
+    la colección de Postman, incluida la llamada sin token, que recibe 401.
   \item La imagen multietapa pesa 246,5~MB y la de una etapa 1516,1~MB, un 83,7~\% menos. A cambio, la
-    construcción sin caché tardó 2,6~s más. Con caché las dos tardan cerca de 1,2~s y las dos arrancan en
+    construcción sin caché tardó 2,6~s más. Con caché las dos tardan cerca de 1,2~s y ambas arrancan en
     1,59~s, así que nos quedamos con la multietapa.
   \item Con la base caída, el API respondió un error 500 en 3,03~s de media y Docker marcó el servicio como
     \emph{unhealthy} a los 28,66~s. Cuando murió el proceso del servicio, Docker lo recuperó en 2,61~s. La
