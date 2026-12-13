@@ -138,7 +138,7 @@ réplica.
 |---|---|
 | [`data/`](data/) | CSV de cada experimento, `SHA256SUMS` y el entorno de cada máquina donde se midió |
 | [`evidencias/capturas/ga-pe-u2/`](evidencias/capturas/ga-pe-u2/) | Capturas con usuario, máquina, fecha y hora, tomadas en el equipo de cada integrante |
-| [`BITACORA.md`](BITACORA.md) | Las sesiones de trabajo, con las hipótesis escritas antes de medir |
+| [`BITACORA.md`](BITACORA.md) | Las sesiones de trabajo, con las hipótesis de B1 y B2 |
 | [`docs/ga-pe-u2/main.pdf`](docs/ga-pe-u2/main.pdf) | Informe de la práctica |
 | [`docs/ga-pe-u2/caratula/`](docs/ga-pe-u2/caratula/) | Carátula para el SGA. Se compila con una pasada de `pdflatex caratula.tex` |
 
@@ -342,7 +342,7 @@ sube los archivos generados junto con el `.proto`:
 python -m grpc_tools.protoc -I . --python_out=. --grpc_python_out=. src/proto/solicitudes.proto
 ```
 
-[Video de demostración](https://youtu.be/9z9n4sfSKrc)
+[Video de demostración de E1 (equipo BCCP)](https://youtu.be/9z9n4sfSKrc)
 
 ## Compilación del documento de E1
 
