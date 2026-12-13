@@ -1,10 +1,10 @@
 \section{Protocolo y entorno}
 
 Cada experimento se corrió en la computadora de su responsable, con un script de \texttt{experimentos/}.
-B2 lo corrió Erwin y B3 lo corrió Elian. B1 lo corrió Claude en la laptop de Dariem, a pedido suyo. Los scripts escriben un CSV en \texttt{data/} y recalculan
-\texttt{data/SHA256SUMS}. Los CSV no se tocaron a mano. Para comprobarlo:
-\texttt{cd data \&\& sha256sum -c SHA256SUMS}. El entorno de cada máquina quedó en un archivo de texto en
-\texttt{data/}.
+B2 lo corrió Erwin y B3 lo corrió Elian. B1 lo corrió Claude en la laptop de Dariem, a pedido suyo. Los
+scripts escriben un CSV en \texttt{data/} y recalculan \texttt{data/SHA256SUMS}. Nadie editó los CSV a
+mano, y se puede comprobar con \texttt{cd data \&\& sha256sum -c SHA256SUMS}. El entorno de cada
+máquina quedó en un archivo de texto en \texttt{data/}.
 
 \subsection{B1: una etapa frente a multietapa}
 
@@ -25,11 +25,15 @@ cada variante (\texttt{Dockerfile.una-etapa} y \texttt{Dockerfile}):
     mide cuánto tarda en pasar a \emph{healthy}. Revisa el estado cada 0,2~s.
 \end{enumerate}
 
-Las variantes se alternan, pero en cada repetición va primero la de una etapa.
+En cada repetición se miden las dos variantes, siempre primero la de una etapa y después la
+multietapa.
 
 \subsection{B2: recuperación ante fallos}
 
-\textbf{Responsable.} Erwin Bueno, en su computadora.
+\textbf{Responsable y entorno.} Erwin Bueno, el 11 de diciembre de 2026 entre las 22:56 y las 23:01, en
+su computadora Ryzen7 (\texttt{data/entorno-b2.txt}): AMD Ryzen~7 7730U, Docker Desktop con Docker
+Engine 29.9.3, 16 CPU y 7,4~GB asignados a la máquina virtual de Docker, y Python 3.13.7 para el
+script.
 
 \textbf{Procedimiento.} \texttt{experimentos/b2\_recuperacion.py} hace cinco repeticiones, con el sistema
 levantado. En cada una:
