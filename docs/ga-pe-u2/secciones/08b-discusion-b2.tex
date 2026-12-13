@@ -1,0 +1,34 @@
+\subsection{B2}
+
+H2a se cumple. El API respondió con un error claro en 3,03~s y no dejó al cliente esperando. Ese tiempo
+viene de la configuración del pool de conexiones en \texttt{app/db.py}, donde una petición espera como
+máximo 3~s a que el pool le entregue una conexión (\texttt{timeout=3}). Si no la consigue, el manejador
+de errores responde 500, y por eso las cinco respuestas tardaron casi lo mismo. Lo que no nos convence es
+el código: para el cliente, ese 500 se ve igual que cualquier otro error interno. Un 503 \emph{Service
+Unavailable} avisaría que el problema es pasajero. Es un cambio que habría que hacer en el contrato y en
+el servicio.
+
+El tiempo hasta \emph{unhealthy} también cumple, con 28,66~s frente a los 40~s que esperábamos. Es lo
+que cabía esperar del \texttt{HEALTHCHECK}, que revisa \texttt{/salud} cada 10~s y necesita 3 fallos
+seguidos. El contenedor se marca entonces entre 20 y 30~s después de la caída, según en qué punto del
+ciclo de 10~s se detuvo la base. La primera repetición se pasó un poco, con 31,4~s, pero cada revisión
+puede tardar hasta 2~s esperando la conexión y eso basta para explicarlo.
+
+H2b se cumple con margen. Esperábamos menos de 15~s y el servicio volvió a estar \emph{healthy} en
+2,61~s. Por un lado, Uvicorn arranca rápido, como ya se vio en B1, donde las dos imágenes quedaron
+\emph{healthy} en 1,59~s. Por otro, el \texttt{HEALTHCHECK} tiene \texttt{--start-interval=1s}, así que
+durante el arranque revisa cada segundo y no cada 10, y Docker se entera enseguida de que el servicio ya
+responde. Sin esa opción el reinicio se habría notado hasta 10~s más tarde, aunque el proceso ya
+estuviera listo.
+
+No teníamos hipótesis sobre cuánto tarda el API en volver a responder 200 cuando regresa la base, y
+ese tiempo varió entre 0,44 y 18,85~s. Creemos que la causa es el pool. Mientras la base está caída,
+\texttt{psycopg\_pool} reintenta las conexiones y deja cada vez más tiempo entre un intento y el
+siguiente; cuando la base vuelve, el servicio tarda en notarlo lo que falte para el próximo intento. No lo
+medimos directamente. Si el sistema tuviera que recuperarse en pocos segundos después de una caída de la
+base, habría que poner un límite a esa espera.
+
+Por último, B2 deja ver hasta dónde llega la política de reinicio. Docker levanta el servicio cuando su
+proceso muere, pero no hace nada si el servicio sigue vivo y la base no responde, porque Docker Compose no
+reinicia un contenedor por estar \emph{unhealthy}. Tampoco serviría de mucho reiniciarlo con la base
+caída, ya que la base sigue siendo el punto único de fallo.
