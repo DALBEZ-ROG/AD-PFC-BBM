@@ -22,30 +22,30 @@ comunicación en arquitecturas de microservicios \cite{KarabeyAksakalli2021}.
       la imagen se etiqueta \texttt{pfc-bbm/solicitudes-api:1.0}. \\
   7--13 & Las variables del servicio. El host de la base es el nombre del otro servicio,
       \texttt{bd-solicitudes}, y no una IP. Las credenciales y el secreto del JWT salen del \texttt{.env}
-      con \texttt{\$\{...\}}: en el compose no hay ningún secreto escrito. \\
+      con \texttt{\$\{...\}}, así que en el compose no hay ningún secreto escrito. \\
   14--15 & \texttt{expose} deja el puerto 8000 abierto solo dentro de las redes de Docker. El servicio no
-      publica ningún puerto en la máquina: se llega a él por el gateway. Por eso se puede escalar a varias
+      publica ningún puerto en la máquina y se llega a él por el gateway. Por eso se puede escalar a varias
       réplicas sin que choquen por el mismo puerto. \\
   16--18 & El servicio no arranca hasta que la base pasa su \emph{healthcheck}. Sin esto, el servicio
       podría arrancar antes de que PostgreSQL acepte conexiones. \\
-  19 & \texttt{restart: unless-stopped}: si el proceso muere, Docker lo vuelve a levantar. Solo deja de
+  19 & Con \texttt{restart: unless-stopped}, si el proceso muere, Docker lo vuelve a levantar. Solo deja de
       hacerlo si alguien detiene el contenedor a mano. Es lo que mide B2. \\
   20--22 & El servicio está en dos redes: \texttt{frontend}, donde lo encuentra el gateway, y
       \texttt{backend}, donde encuentra la base. \\
   24--29 & El \texttt{gateway} usa \texttt{nginx:1.31.11-alpine3.24}. Publica su puerto 80 en
       \texttt{PUERTO\_API} (8080) y monta \texttt{gateway/nginx.conf} en solo lectura. \\
   30--32 & El gateway espera a que el servicio esté \emph{healthy}. \\
-  33--35 & Se reinicia solo y está solo en \texttt{frontend}: no puede llegar a la base. \\
+  33--35 & Se reinicia solo y está únicamente en \texttt{frontend}, así que no puede llegar a la base. \\
   37--42 & La base usa \texttt{postgres:17.12-alpine3.25}, con versión fija. Las variables también salen
       del \texttt{.env}. \\
   43--45 & Dos montajes. El volumen con nombre \texttt{datos-solicitudes} guarda los datos, que
       sobreviven a \texttt{docker compose down}. La carpeta \texttt{sql/} se monta en solo lectura en
-      \texttt{/docker-entrypoint-initdb.d}: PostgreSQL ejecuta ese esquema la primera vez que arranca con
-      el volumen vacío. \\
+      \texttt{/docker-entrypoint-initdb.d}, y PostgreSQL ejecuta ese esquema la primera vez que arranca
+      con el volumen vacío. \\
   46--50 & El \emph{healthcheck} de la base corre \texttt{pg\_isready} cada 5~s. El \texttt{\$\$} hace que
       Compose deje pasar el \texttt{\$} y la variable se lea dentro del contenedor. \\
-  51--53 & La base se reinicia sola y está solo en \texttt{backend}. No publica el puerto 5432: desde fuera
-      no se llega a ella. \\
+  51--53 & La base se reinicia sola y está únicamente en \texttt{backend}. No publica el puerto 5432, así
+      que desde fuera no se llega a ella. \\
   55--64 & Portainer publica su panel en \texttt{PUERTO\_PORTAINER} (9443). Monta el socket de Docker para
       ver y manejar los contenedores, y guarda su configuración en \texttt{datos-portainer}. Está en otra
       red, \texttt{monitoreo}, porque no necesita hablar con el servicio ni con la base. \\
