@@ -7,9 +7,9 @@ Las cifras del texto son medias de las repeticiones.
 
 El 11 de diciembre comprobamos que el sistema se levanta desde un clon limpio de GitHub, siguiendo los
 pasos del README: \texttt{.env} copiado de \texttt{.env.example} y \texttt{docker compose up -d --build}.
-Los tres contenedores arrancaron y la base y el servicio quedaron \emph{healthy}, igual que en la laptop
-de Dariem el día anterior (figura~\ref{fig:compose}). En Portainer se ven los mismos contenedores con sus redes y puertos
-(figura~\ref{fig:portainer}). La colección de Postman corrió sus 5 peticiones y pasó las 18 pruebas,
+Todos los contenedores arrancaron y la base y el servicio quedaron \emph{healthy}, igual que en la
+laptop de Dariem el día anterior (figura~\ref{fig:compose}). En Portainer se ven los mismos contenedores
+con sus redes y puertos (figura~\ref{fig:portainer}). La colección de Postman corrió sus 5 peticiones y pasó las 18 pruebas,
 incluida la petición sin token, que recibe 401 (figura~\ref{fig:postman}).
 
 \begin{figure}[H]
@@ -42,13 +42,13 @@ incluida la petición sin token, que recibe 401 (figura~\ref{fig:postman}).
 
 \tabla{b1}{B1: media $\pm$ desviación estándar de las tres repeticiones de cada variante.}
 
-La imagen multietapa pesó 246,5~MB y la de una etapa 1516,1~MB, en las tres repeticiones. Es una
+En las tres repeticiones, la imagen multietapa pesó 246,5~MB y la de una etapa 1516,1~MB, una
 reducción del 83,7~\%. Comprimidas, como se guardarían en un registro, pesan 59,7~MB y 392~MB
 (figura~\ref{fig:tamanos}).
 
 Sin caché, la multietapa tardó en promedio 14,82~s en construirse (entre 13,81 y 15,38~s) y la de una
 etapa 12,21~s (entre 10,40 y 13,54~s). Con caché, después de cambiar una línea del código, las dos se
-reconstruyeron en poco más de un segundo: 1,22~s la multietapa y 1,17~s la de una etapa. Las dos
+reconstruyeron en poco más de un segundo, 1,22~s la multietapa y 1,17~s la de una etapa. Las dos
 quedaron \emph{healthy} en 1,59~s de media, con una diferencia de 0,04~s como máximo entre corridas.
 
 \IfFileExists{../../analysis/graficos/b1.png}{%

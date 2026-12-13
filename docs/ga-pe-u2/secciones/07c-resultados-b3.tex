@@ -6,9 +6,9 @@ Con una réplica, la latencia media fue de 171,21~ms (entre 168,08 y 173,07~ms) 
 116,84 peticiones por segundo. Con tres réplicas, la media bajó a 81,44~ms (entre 78,15 y 86,83~ms) y
 subió a 246,11 peticiones por segundo. La media bajó un 52,4~\% y el rendimiento se multiplicó por 2,11.
 
-El percentil 95 se movió al revés: subió de 219~ms con una réplica a 242~ms con tres, y con tres réplicas
-varió más entre repeticiones (de 231 a 262~ms). En las seis corridas no hubo ningún error: las 6000
-peticiones medidas se completaron con una respuesta 2xx.
+El percentil 95 se movió al revés. Subió de 219~ms con una réplica a 242~ms con tres, y con tres réplicas
+varió más entre repeticiones, de 231 a 262~ms. En las seis corridas no hubo ningún error y las 6000
+peticiones medidas terminaron con una respuesta 2xx.
 
 \IfFileExists{../../analysis/graficos/b3.png}{%
 \begin{figure}[H]
