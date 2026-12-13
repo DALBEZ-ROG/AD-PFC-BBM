@@ -75,8 +75,8 @@ reparten la carga y, si una muere, las otras dos siguen atendiendo. Pero las tre
 base de datos: si \texttt{bd-solicitudes} se cae, se caen las tres a la vez. La base es el punto único de
 fallo de este despliegue. Más réplicas tampoco son siempre más rápidas: Blinowski et al.\ compararon
 monolitos y microservicios en varios entornos y encontraron que, en una sola máquina, el monolito rindió
-mejor, y que pasar de cierto número de instancias empeoró el rendimiento \cite{Blinowski2022}. Nuestras
-tres réplicas corren en la misma laptop, así que esperamos un efecto parecido en B3. Al Qassem et al.\
+mejor, y que pasar de cierto número de instancias empeoró el rendimiento \cite{Blinowski2022}. En B3
+nuestras tres réplicas también corren en una sola computadora. Al Qassem et al.\
 revisaron marcos para microservicios en contenedores que buscan usar bien los recursos con escalado
 automático según la carga \cite{AlQassem2024}. En esta práctica el número de réplicas
 se fija a mano con \texttt{--scale}. Sobre la detección de

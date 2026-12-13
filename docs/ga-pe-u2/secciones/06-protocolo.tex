@@ -1,7 +1,7 @@
 \section{Protocolo y entorno}
 
-Cada experimento lo corrió su responsable en su propia computadora, con un script de
-\texttt{experimentos/}. Los scripts escriben un CSV en \texttt{data/} y recalculan
+Cada experimento se corrió en la computadora de su responsable, con un script de \texttt{experimentos/}.
+B2 lo corrió Erwin y B3 lo corrió Elian. B1 lo corrió Claude en la laptop de Dariem, a pedido suyo. Los scripts escriben un CSV en \texttt{data/} y recalculan
 \texttt{data/SHA256SUMS}. Los CSV no se tocaron a mano. Para comprobarlo:
 \texttt{cd data \&\& sha256sum -c SHA256SUMS}. El entorno de cada máquina quedó en un archivo de texto en
 \texttt{data/}.
@@ -25,8 +25,7 @@ cada variante (\texttt{Dockerfile.una-etapa} y \texttt{Dockerfile}):
     mide cuánto tarda en pasar a \emph{healthy}. Revisa el estado cada 0,2~s.
 \end{enumerate}
 
-Las variantes se alternan dentro de cada repetición para que ninguna corra siempre con la máquina más
-caliente o más fría.
+Las variantes se alternan, pero en cada repetición va primero la de una etapa.
 
 \subsection{B2: recuperación ante fallos}
 

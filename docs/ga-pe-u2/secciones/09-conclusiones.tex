@@ -1,0 +1,20 @@
+\section{Conclusiones}
+
+\begin{itemize}
+  \item El servicio de Solicitudes se levanta desde un clon del repositorio con un \texttt{.env} copiado de
+    \texttt{.env.example} y un solo comando. Cumple cuatro rutas del contrato y pasa las 18 pruebas de la
+    colección de Postman, incluida la llamada sin token, que recibe 401.
+  \item La imagen multietapa pesa 246,5~MB y la de una etapa 1516,1~MB, un 83,7~\% menos. A cambio, la
+    construcción sin caché tardó 2,6~s más. Con caché las dos tardan cerca de 1,2~s y las dos arrancan en
+    1,59~s, así que nos quedamos con la multietapa.
+  \item Con la base caída, el API respondió un error 500 en 3,03~s de media y Docker marcó el servicio como
+    \emph{unhealthy} a los 28,66~s. Cuando murió el proceso del servicio, Docker lo recuperó en 2,61~s. La
+    política de reinicio cubre la caída del proceso, pero no la de la base.
+  \item Después de una caída de la base, el API tardó entre 0,44 y 18,85~s en volver a responder. Es el
+    tiempo más irregular que medimos y lo primero que revisaríamos del servicio.
+  \item Con tres réplicas, la latencia media bajó de 171,21 a 81,44~ms y las peticiones por segundo subieron
+    de 116,84 a 246,11, que son 2,11 veces y no el triple. El percentil 95 pasó de 219 a 242~ms. Con tres
+    repeticiones en una sola computadora no podemos decir si esa subida se mantiene.
+  \item Las tres réplicas usan la misma base, que sigue siendo el punto único de fallo. Para mejorar la
+    disponibilidad habría que replicar la base, que corresponde a la siguiente entrega del proyecto.
+\end{itemize}

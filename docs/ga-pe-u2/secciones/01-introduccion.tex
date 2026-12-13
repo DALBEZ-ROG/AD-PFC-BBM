@@ -5,8 +5,10 @@ lo pasamos a código y lo pusimos en contenedores. El servicio quedó en Python 
 datos en PostgreSQL 17 y se levanta con un solo \texttt{docker compose up} a partir de un clon del
 repositorio y un archivo \texttt{.env} copiado de \texttt{.env.example}.
 
-El servicio implementa cuatro rutas del contrato. Todas piden un token JWT firmado con HS256, como
-recomiendan las revisiones sobre autenticación en microservicios \cite{deAlmeida2022,Venkauskas2023}:
+El servicio implementa cuatro rutas del contrato. Todas piden un token JWT firmado con HS256.
+De Almeida y Canedo encontraron que JWT es uno de los mecanismos que se usan para autenticar y autorizar en
+microservicios \cite{deAlmeida2022}, y Venčkauskas et al.\ proponen un método de control de acceso basado en
+tokens \cite{Venkauskas2023}. Las rutas son:
 
 \begin{itemize}
   \item \texttt{POST /api/v1/solicitudes}: una estudiante registra su solicitud de pre-sustentación y el

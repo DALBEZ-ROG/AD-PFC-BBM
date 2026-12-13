@@ -1,4 +1,4 @@
-\section{Declaración de uso de inteligencia artificial}
+\section{Declaración de uso de inteligencia artificial}\label{sec:ia}
 
 \textbf{Herramienta.} Claude, de Anthropic, en la aplicación Claude Code para Windows, con el modelo
 Claude Opus 5.5. La usó Dariem Benites entre el 9 y el 12 de diciembre de 2026.
@@ -17,7 +17,9 @@ Claude Opus 5.5. La usó Dariem Benites entre el 9 y el 12 de diciembre de 2026.
     las capturas de pantalla de esa laptop (compose, terminal de B1, tamaños de las imágenes y Portainer).
     Es una ejecución real en esa máquina: los datos salen tal cual del script. El usuario administrador de
     Portainer lo creó Dariem.
-  \item \textbf{Documentación.} Claude redactó este informe, la sección de GA-PE-U2 del
+  \item \textbf{Documentación.} Claude redactó este informe, menos las secciones de resultados y discusión
+    de B2, que subió Erwin. Redactó también las hipótesis de B1, las conclusiones, la tabla
+    de aportes, la sección de GA-PE-U2 del
     \texttt{README.md}, las entradas de Dariem en \texttt{BITACORA.md} y la carátula. Escribió también
     los mensajes de los commits de Dariem e hizo esos commits y los \emph{push} desde su cuenta, a pedido
     suyo.
@@ -30,12 +32,12 @@ Claude Opus 5.5. La usó Dariem Benites entre el 9 y el 12 de diciembre de 2026.
 \begin{itemize}
   \item El servicio se probó con 19 casos propios y con la colección de Postman (18 de 18 pruebas). El
     11 de diciembre se probó desde un clon limpio de GitHub siguiendo el README.
-  \item Los datos de B1 se comprobaron con \texttt{sha256sum -c}. Las cifras del texto se calcularon desde
+  \item Los datos de B1, B2 y B3 se comprobaron con \texttt{sha256sum -c}. Las cifras del texto se calcularon desde
     el CSV.
   \item Los autores, el año, el título, la revista, el volumen y las páginas de cada artículo se
-    compararon con los datos de su DOI en Crossref. Lo que el informe dice de cada artículo se comparó
-    con su resumen; dos frases se corrigieron porque no coincidían.
-  \item Dariem leyó el código, el Dockerfile, el compose y este informe, y los puede explicar.
+    compararon con los datos de su DOI en Crossref. Lo que el informe dice de los artículos se comparó
+    con su resumen y se corrigieron las frases que no coincidían. El resumen de Karabey Aksakalli et al.\ no
+    estaba disponible, así que de ese artículo solo se dice lo que indica su título.
 \end{itemize}
 
 \seccion{11b-declaracion-ia-equipo}
