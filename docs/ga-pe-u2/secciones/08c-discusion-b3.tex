@@ -1,20 +1,18 @@
 \subsection{B3}
 
-Tres réplicas no dieron el triple de rendimiento, sino 2,11 veces. Creemos que influyen tres cosas, aunque no medimos
-el uso de CPU ni el tiempo de las consultas. Las
-tres réplicas, la base, Nginx y \texttt{ab} corrieron en la misma computadora y se repartieron sus 12 CPU.
-Las tres réplicas consultan la misma base, que sigue siendo una sola. Cada réplica corre un único proceso
-de Uvicorn. Blinowski et al.\ vieron que pasar de cierto número de instancias empeora el rendimiento
+Con tres réplicas el rendimiento subió 2,11 veces y no el triple. Creemos que influyen tres cosas,
+aunque no medimos el uso de CPU ni el tiempo de las consultas. Las réplicas, la base, Nginx y \texttt{ab}
+corrieron en la misma computadora y se repartieron sus 12 CPU. Además, las tres réplicas consultan una
+sola base, y cada una corre un único proceso de Uvicorn. Blinowski et al.\ vieron que pasar de cierto número de instancias empeora el rendimiento
 \cite{Blinowski2022}. Nosotros solo probamos con una y con tres, así que no sabemos dónde está ese límite
 en nuestro sistema.
 
-La media mejoró, pero el percentil 95 no. Nginx reparte las
-peticiones por turnos sin mirar cuán ocupada está cada réplica, así que una petición puede caer en una
-réplica que todavía atiende otras. Con 1000 peticiones, el percentil 95 depende de las 50 más lentas, y eso
-puede explicar que variara tanto entre repeticiones. Para afirmar que el p95 empeora de verdad harían falta más
-repeticiones.
+La media mejoró, pero el percentil 95 no. Nginx reparte las peticiones por turnos sin mirar cuán
+ocupada está cada réplica, así que una petición puede caer en una réplica que todavía atiende otras. Con
+1000 peticiones, el percentil 95 depende de las 50 más lentas, y eso puede explicar que variara tanto
+entre repeticiones. Para afirmar que el p95 empeora de verdad harían falta más repeticiones.
 
-B3 mide rendimiento, no disponibilidad. No se apagó ninguna réplica durante la carga, así que no muestra
-qué pasa con las peticiones en curso si una réplica muere. La relación con la disponibilidad está en la
-sección~\ref{sec:escalado}: con tres réplicas, la caída de una deja otras dos atendiendo, pero la base sigue
-siendo el punto único de fallo.
+B3 mide el rendimiento y deja fuera la disponibilidad. Durante la carga no se apagó ninguna réplica, así
+que no sabemos qué pasa con las peticiones en curso si una muere. La relación con la disponibilidad se
+discute en la sección~\ref{sec:escalado}. Con tres réplicas, la caída de una deja otras dos atendiendo,
+pero la base sigue siendo el punto único de fallo.

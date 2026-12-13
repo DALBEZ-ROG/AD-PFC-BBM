@@ -2,23 +2,23 @@
 
 \subsection{B1}
 
-H1a se cumple con margen: esperábamos al menos un 50~\% menos y salió un 83,7~\%. Casi todo el peso de la
+H1a se cumple con margen, porque esperábamos al menos un 50~\% menos y salió un 83,7~\%. Casi todo el peso de la
 imagen de una etapa viene de la base \texttt{python:3.12.16-bookworm}, que trae compiladores, cabeceras y
 herramientas que el servicio no usa para correr. Las librerías del servicio son las mismas en las dos
 imágenes.
 
 H1b no se cumple del todo. Esperábamos tiempos parecidos sin caché, pero la multietapa tardó unos 2,6~s
-más, un 21~\% más. La razón es que hace más trabajo: después de instalar las dependencias arma una segunda
-etapa y copia el entorno virtual. Es un costo que se paga solo en la primera construcción, porque H1c sí se
-cumple: con caché las dos tardan poco más de un segundo y la diferencia entre ellas es de 0,05~s. Eso pasa
+más, un 21~\% más. Hace más trabajo, ya que después de instalar las dependencias arma una segunda etapa y copia el
+entorno virtual. Ese costo se paga solo en la primera construcción. H1c sí se cumple, y con caché las dos
+tardan poco más de un segundo, con 0,05~s de diferencia entre ellas. Eso pasa
 porque el Dockerfile copia \texttt{requirements.txt} e instala antes de copiar el código, y cambiar una
 línea de \texttt{app/} solo invalida las últimas capas.
 
-H1d también se cumple: las dos variantes quedan \emph{healthy} en 1,59~s. El arranque depende de Uvicorn
+H1d también se cumple, porque las dos variantes quedan \emph{healthy} en 1,59~s. El arranque depende de Uvicorn
 y de la conexión a la base, que son iguales en las dos.
 
-En la práctica, la multietapa gana: la imagen ocupa seis veces menos, tarda lo mismo en arrancar y, en el
-caso común de cambiar el código, se construye igual de rápido. Con menos paquetes instalados hay también
+En la práctica nos quedamos con la multietapa. La imagen ocupa seis veces menos, tarda lo mismo en
+arrancar y, en el caso común de cambiar el código, se construye igual de rápido. Con menos paquetes instalados hay también
 menos cosas que actualizar o que puedan tener vulnerabilidades.
 
 \seccion{08b-discusion-b2}
@@ -26,21 +26,21 @@ menos cosas que actualizar o que puedan tener vulnerabilidades.
 
 \subsection{Amenazas a la validez}
 
+Varias cosas pueden haber distorsionado las mediciones.
+
 \begin{itemize}
-  \item \textbf{Pocas repeticiones.} B1 y B3 tienen tres repeticiones por variante y B2 cinco. Alcanzan para ver
+  \item Hicimos pocas repeticiones: tres por variante en B1 y B3, y cinco en B2. Alcanzan para ver
     diferencias grandes, como la del tamaño, pero no para afirmar que la diferencia de 2,6~s sin caché sea
-    estable. Las construcciones de la de una etapa variaron entre 10,40 y 13,54~s.
-  \item \textbf{Caché de las imágenes base.} \texttt{--no-cache} no vuelve a descargar las imágenes base,
-    que ya estaban en la máquina. Si se descargaran, la multietapa bajaría dos imágenes base y la
-    diferencia sería otra.
-  \item \textbf{Una sola máquina por experimento.} Cada experimento se corrió en una sola computadora.
-    Otra máquina, otra conexión a internet o otra memoria asignada a WSL pueden dar otros tiempos. Las
-    cifras valen para esas máquinas, no en general.
-  \item \textbf{Otros programas abiertos.} Durante B1, en la laptop de Dariem estaban abiertos el
-    navegador y otras aplicaciones. Eso puede sumar ruido a los tiempos.
-  \item \textbf{Carga y servicio en la misma máquina.} En B3, \texttt{ab} corrió en la misma computadora
-    que el gateway, las réplicas y la base, y compitió con ellos por la CPU. Con el generador de carga en
-    otra máquina, las cifras serían otras.
-  \item \textbf{Docker Desktop sobre WSL~2.} En Windows, Docker corre dentro de una máquina virtual. En un
-    servidor Linux sin esa capa los tiempos serían menores.
+    estable. Las construcciones de la imagen de una etapa variaron entre 10,40 y 13,54~s.
+  \item Las imágenes base ya estaban en la máquina, y \texttt{--no-cache} no las vuelve a descargar. Si
+    se descargaran, la multietapa bajaría dos imágenes base y la diferencia sería otra.
+  \item Cada experimento se corrió en una sola computadora. Otra máquina, otra conexión a internet u otra
+    memoria asignada a WSL pueden dar otros tiempos, así que las cifras valen para esas máquinas y no en
+    general.
+  \item Durante B1, en la laptop de Dariem estaban abiertos el navegador y otras aplicaciones, lo que
+    puede sumar ruido a los tiempos.
+  \item En B3, \texttt{ab} corrió en la misma computadora que el gateway, las réplicas y la base, y
+    compitió con ellos por la CPU. Con el generador de carga en otra máquina, las cifras serían otras.
+  \item En Windows, Docker Desktop corre dentro de una máquina virtual de WSL~2. En un servidor Linux sin
+    esa capa los tiempos serían menores.
 \end{itemize}
