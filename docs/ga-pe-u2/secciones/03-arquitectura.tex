@@ -49,38 +49,39 @@ el patrón de base de datos por servicio \cite{Newman2021}.
 \subsection{Transparencias de distribución}
 
 Un sistema distribuido debería ocultar al cliente dónde y cómo corren sus partes. Revisamos qué
-transparencias logra este despliegue y cuáles no:
+transparencias logra este despliegue y cuáles no.
 
-\begin{itemize}
-  \item \textbf{Acceso.} El cliente usa la misma interfaz REST sin importar en qué contenedor corre el
-    servicio. Postman habla con \texttt{localhost:8080} y no sabe que detrás hay un gateway y uno o
-    varios contenedores.
-  \item \textbf{Ubicación.} El servicio busca la base por el nombre \texttt{bd-solicitudes}, no por su IP.
-    El DNS interno de Docker resuelve ese nombre. En la captura de Portainer la base tenía la IP
-    172.21.0.2, pero esa IP cambia cada vez que se recrea el contenedor y el código no se entera.
-  \item \textbf{Reubicación.} Por la misma razón, si \texttt{docker compose up} recrea el contenedor de la
-    base, el servicio sigue funcionando sin cambiar su configuración. Los datos no se pierden porque viven
-    en el volumen \texttt{datos-solicitudes} y no dentro del contenedor.
-  \item \textbf{Replicación.} Con el gateway Nginx y tres réplicas del servicio, el cliente sigue usando
-    una sola dirección y no sabe cuál réplica le respondió. Esto se mide en B3.
-  \item \textbf{Fallos.} Es la transparencia que se cumple solo en parte. Si muere el proceso del
-    servicio, Docker lo levanta solo y el cliente apenas nota unos segundos de corte. Si se cae la base,
-    el cliente sí lo nota: recibe un 500 con \texttt{ERROR\_INTERNO}. Esto se mide en B2.
-\end{itemize}
+La transparencia de acceso se cumple. El cliente usa la misma interfaz REST sin importar en qué
+contenedor corre el servicio; Postman habla con \texttt{localhost:8080} y no sabe que detrás hay un
+gateway y uno o varios contenedores.
+
+También se cumple la de ubicación. El servicio busca la base por el nombre \texttt{bd-solicitudes} y no
+por su IP, y ese nombre lo resuelve el DNS interno de Docker. En la captura de Portainer la base tenía la
+IP 172.21.0.2, pero esa IP cambia cada vez que se recrea el contenedor y el código no se entera. Por la
+misma razón hay transparencia de reubicación: si \texttt{docker compose up} recrea el contenedor de la
+base, el servicio sigue funcionando sin cambiar su configuración. Los datos no se pierden porque viven en
+el volumen \texttt{datos-solicitudes} y no dentro del contenedor.
+
+Con el gateway Nginx y tres réplicas del servicio hay transparencia de replicación. El cliente sigue
+usando una sola dirección y no sabe qué réplica le respondió. Esto se mide en B3.
+
+La de fallos se cumple solo en parte, y se mide en B2. Si muere el proceso del servicio, Docker lo
+levanta solo y el cliente apenas nota unos segundos de corte. Si se cae la base, el cliente sí se entera,
+porque recibe un 500 con \texttt{ERROR\_INTERNO}.
 
 \subsection{Escalado y disponibilidad}\label{sec:escalado}
 
-Escalar el servicio horizontalmente no lo vuelve más disponible por sí solo. Tres réplicas del servicio
-reparten la carga y, si una muere, las otras dos siguen atendiendo. Pero las tres dependen de una única
-base de datos: si \texttt{bd-solicitudes} se cae, se caen las tres a la vez. La base es el punto único de
-fallo de este despliegue. Más réplicas tampoco son siempre más rápidas: Blinowski et al.\ compararon
+Escalar el servicio horizontalmente no lo vuelve más disponible por sí solo. Tres réplicas reparten la
+carga y, si una muere, las otras dos siguen atendiendo. Pero las tres dependen de una única base de
+datos, y si \texttt{bd-solicitudes} se cae, se caen las tres a la vez. La base es el punto único de fallo
+de este despliegue. Más réplicas tampoco son siempre más rápidas. Blinowski et al.\ compararon
 monolitos y microservicios en varios entornos y encontraron que, en una sola máquina, el monolito rindió
 mejor, y que pasar de cierto número de instancias empeoró el rendimiento \cite{Blinowski2022}. En B3
 nuestras tres réplicas también corren en una sola computadora. Al Qassem et al.\
-revisaron marcos para microservicios en contenedores que buscan usar bien los recursos con escalado
-automático según la carga \cite{AlQassem2024}. En esta práctica el número de réplicas
-se fija a mano con \texttt{--scale}. Sobre la detección de
-fallos, Flora et al.\ inyectaron fallos en microservicios sobre Kubernetes y vieron que las sondas de salud
-no detectan todos los problemas, por ejemplo el envejecimiento con consumo creciente de recursos
-\cite{Flora2022}. Nuestro \texttt{HEALTHCHECK} se parece a esas sondas: solo revisa que \texttt{/salud}
-responda y que la base conteste.
+revisaron marcos para microservicios en contenedores que ajustan el número de instancias según la carga
+para aprovechar mejor los recursos \cite{AlQassem2024}. En esta práctica, en cambio, el número de
+réplicas se fija a mano con \texttt{--scale}. En cuanto a la detección de fallos, Flora et al.\
+inyectaron fallos en microservicios sobre Kubernetes y vieron que las sondas de salud no detectan todos
+los problemas, por ejemplo el envejecimiento con consumo creciente de recursos \cite{Flora2022}. Nuestro
+\texttt{HEALTHCHECK} tiene el mismo límite, porque solo revisa que \texttt{/salud} responda y que la
+base conteste.
