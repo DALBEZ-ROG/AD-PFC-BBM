@@ -16,7 +16,7 @@ su historial, así que los commits de E1 siguen a nombre de sus autores.
 | Integrante | GitHub | Qué hizo en GA-PE-U2 |
 |---|---|---|
 | Benites Pérez Dariem Alberto | [@DALBEZ-ROG](https://github.com/DALBEZ-ROG) | Microservicio, Dockerfile, docker-compose, experimento B1 e informe |
-| Bueno Troya Erwin Daniel | [@Troyano2004](https://github.com/Troyano2004) | Colección de Postman y experimento B2 |
+| Bueno Troya Erwin Daniel | [@Troyano2004](https://github.com/Troyano2004) | Colección de Postman, experimento B2 y sus resultados y discusión en el informe |
 | Mendoza Villarroel Elian Jossue | [@Elianmen123](https://github.com/Elianmen123) | Gateway Nginx, experimento B3 y análisis de datos |
 
 ## GA-PE-U2: el servicio de Solicitudes en contenedores
@@ -63,8 +63,9 @@ Hay que reiniciar el gateway porque Nginx busca las réplicas solo cuando arranc
 
 - Docker Desktop con Docker Compose v2 (probado con Docker Engine 29.10.1 y Compose 5.8.1).
 - Git.
-- Python 3.10 o más nuevo, solo para correr los scripts de los experimentos. No hace falta instalar
-  paquetes: usan solo la biblioteca estándar.
+- Python 3.10 o más nuevo, para los scripts de los experimentos y del análisis. Los tres experimentos
+  usan solo la biblioteca estándar. El análisis necesita `pandas` y `matplotlib`, que se instalan con
+  `pip install -r analysis/requirements.txt`. En Windows, si `python` abre la Microsoft Store, usa `py`.
 - Los puertos 8080 y 9443 libres. Si están ocupados, cámbialos en el `.env`.
 
 ### Levantar el sistema desde cero
@@ -114,8 +115,10 @@ El primero es de una estudiante, el segundo del docente tutor y el tercero del c
    `tokenCoordinador`.
 3. Abre la colección y dale a **Run**. Son 5 peticiones con 18 pruebas, entre ellas una sin token que
    debe dar 401. La petición del reporte de URKUND sube el archivo
-   [`docs/api/urkund-ejemplo.pdf`](docs/api/urkund-ejemplo.pdf): si Postman no lo encuentra, elígelo
-   otra vez en la pestaña **Body**.
+   [`docs/api/urkund-ejemplo.pdf`](docs/api/urkund-ejemplo.pdf). Postman solo lee archivos que estén
+   dentro de su carpeta de trabajo: si esa petición responde 400 `REPORTE_INVALIDO`, pon `docs/api` como
+   carpeta de trabajo en **Settings > General > Working directory** y vuelve a elegir el PDF en la
+   pestaña **Body**.
 
 ### Repetir los experimentos
 
@@ -127,6 +130,16 @@ Para comprobar que no cambiaron, en Git Bash: `cd data && sha256sum -c SHA256SUM
 | B1: una etapa contra multietapa | `python experimentos/b1_multietapa.py` | Tamaño de la imagen, construcción sin caché, construcción con caché después de cambiar una línea y tiempo hasta `healthy`. 3 repeticiones | Unos 3 min |
 | B2: recuperación ante fallos | `python experimentos/b2_recuperacion.py` | Qué responde el API con la base caída, cuánto tarda en verse `unhealthy` y cuánto tarda Docker en levantar el servicio cuando su proceso muere. 5 repeticiones | Unos 5 min |
 | B3: una réplica contra tres | `python experimentos/b3_escalado.py` | Latencia media, percentil 95, peticiones por segundo y % de errores con 1000 peticiones y 20 clientes a la vez, contra el gateway. 3 repeticiones con 1 réplica y 3 con 3 réplicas | Unos 3 min |
+
+En Windows puedes cambiar `python` por `py` en los tres comandos.
+
+Las tablas de `docs/ga-pe-u2/tablas/` y los gráficos de `analysis/graficos/` salen de los CSV de `data/`.
+Para generarlos otra vez:
+
+```powershell
+pip install -r analysis/requirements.txt
+python analysis/analizar.py
+```
 
 B1 construye sus imágenes con los nombres `pfc-bbm/b1-una-etapa` y `pfc-bbm/b1-multietapa`, y cambia una
 línea de `src/solicitudes-api/app/version.py` que deja como estaba al terminar. B2 detiene la base y
@@ -195,14 +208,14 @@ pasada de `pdflatex caratula.tex`.
 | Archivo | Contenido |
 |---|---|
 | [`docs/api/openapi.yaml`](docs/api/openapi.yaml) | Contrato OpenAPI 3.0.3 con 6 endpoints, JWT y un formato único de errores |
-| [`docs/api/solicitudes.postman_collection.json`](docs/api/solicitudes.postman_collection.json) | Colección de Postman con los 6 endpoints y sus ejemplos |
-| [`docs/api/pfc-bbm-local.postman_environment.json`](docs/api/pfc-bbm-local.postman_environment.json) | Entorno de Postman con `baseUrl` y `token` |
+| [`docs/api/solicitudes.postman_collection.json`](docs/api/solicitudes.postman_collection.json) | Colección de Postman. La versión de la TL-03, con los 6 endpoints y sus ejemplos, está en el commit [`cae294c`](https://github.com/DALBEZ-ROG/AD-PFC-BBM/commit/cae294c); en GA-PE-U2 se reemplazó por la de 5 peticiones con 18 pruebas |
+| [`docs/api/pfc-bbm-local.postman_environment.json`](docs/api/pfc-bbm-local.postman_environment.json) | Entorno de Postman. En la TL-03 tenía `baseUrl` y `token` (commit [`c624823`](https://github.com/DALBEZ-ROG/AD-PFC-BBM/commit/c624823)); en GA-PE-U2 pasó a tener un token por rol |
 | [`docs/form-tl-03/main.pdf`](docs/form-tl-03/main.pdf) | Documento con las decisiones de diseño, la tabla de endpoints, los aportes y la declaración de IA |
 | [`docs/figuras/Captura-Evidencia.png`](docs/figuras/Captura-Evidencia.png) | Contrato validado en Swagger Editor, con fecha y hora |
 | [`evidencias/capturas/postman/`](evidencias/capturas/postman/) | Capturas de la importación y la exportación en Postman |
 
-Para ver el contrato, pega `docs/api/openapi.yaml` en https://editor.swagger.io. Para la colección, en Postman
-usa **Import** con los dos JSON y elige el entorno «PFC BBM local».
+Para ver el contrato, pega `docs/api/openapi.yaml` en https://editor.swagger.io. Cómo usar la colección
+actual está en [Probar con Postman](#probar-con-postman).
 
 El documento se compila dentro de `docs/form-tl-03/` con dos pasadas de `pdflatex main.tex` (no tiene
 bibliografía). La carátula del SGA está en `docs/form-tl-03/caratula/` y se compila con una pasada de
@@ -223,8 +236,12 @@ bibliografía). La carátula del SGA está en `docs/form-tl-03/caratula/` y se c
 |---|---|
 | `src/solicitudes-api/` | Servicio Solicitudes de GA-PE-U2: código en `app/`, esquema en `sql/`, los dos Dockerfile y `.dockerignore` |
 | `docker-compose.yml` y `.env.example` | Despliegue de GA-PE-U2 y las variables que hay que poner en `.env` |
+| `gateway/` | Configuración de Nginx, el gateway de GA-PE-U2 |
 | `experimentos/` | Scripts de los experimentos de GA-PE-U2 |
 | `data/` | Datos medidos en GA-PE-U2, con sus hashes |
+| `analysis/` | Script que genera las tablas y los gráficos de GA-PE-U2, y los gráficos generados |
+| `docs/ga-pe-u2/` | Informe de GA-PE-U2: `main.tex`, secciones, tablas, referencias, PDF y carátula |
+| `evidencias/capturas/ga-pe-u2/` | Capturas de GA-PE-U2 tomadas en la computadora de cada integrante |
 | `docs/api/` | Contrato OpenAPI y colección de Postman |
 | `src/proto/` | Contrato gRPC (`solicitudes.proto`) del esqueleto de E1 y el código generado a partir de él |
 | `src/solicitudes/` | Servicio Solicitudes del esqueleto de E1 (servidor gRPC) |
