@@ -119,4 +119,4 @@ El domingo revisé la redacción de todas las secciones del informe. No cambié 
 
 ### Domingo 13 de diciembre de 2026
 
-Dariem Benites. Grabé mi parte del video: la arquitectura, el despliegue con `docker compose up`, Portainer, el Dockerfile y los resultados del B1.
+Dariem Benites. Grabé mi parte del video: la arquitectura, el despliegue con `docker compose up`, Portainer, el Dockerfile y los resultados del B1. También subí a YouTube el video con las tres partes.
