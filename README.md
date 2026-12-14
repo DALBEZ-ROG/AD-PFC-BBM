@@ -21,6 +21,8 @@ su historial, así que los commits de E1 siguen a nombre de sus autores.
 
 ## GA-PE-U2: el servicio de Solicitudes en contenedores
 
+[Video de demostración de GA-PE-U2](https://youtu.be/-n_YaDPGNVw)
+
 El servicio de Solicitudes y documentos corre en Python 3.12 con FastAPI y guarda sus datos en PostgreSQL 17.
 Sigue el contrato de la FORM-TL-03 ([`docs/api/openapi.yaml`](docs/api/openapi.yaml)) y tiene cuatro rutas:
 
