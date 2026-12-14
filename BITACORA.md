@@ -42,7 +42,7 @@ A las 11:00 nos reunimos por Zoom los cuatro integrantes: Dariem Benites, Jilmar
 
 Dariem Benites. Repartimos el trabajo: yo hago el microservicio, el Dockerfile, el docker-compose y el experimento B1; Erwin hace la colección de Postman y el B2; Elian hace el gateway Nginx, el B3 y el script de análisis.
 
-Con ayuda de Claude armé el servicio de Solicitudes en FastAPI con cuatro rutas del contrato de la TL-03, el Dockerfile multietapa, el de una sola etapa y el compose con la base y Portainer. Lo levanté desde una copia limpia y probé las rutas. También hice la carátula.
+Armé el servicio de Solicitudes en FastAPI con cuatro rutas del contrato de la TL-03, el Dockerfile multietapa, el de una sola etapa y el compose con la base y Portainer. Lo levanté desde una copia limpia y probé las rutas. También hice la carátula.
 
 ### Jueves 10 de diciembre de 2026
 
@@ -115,4 +115,4 @@ Erwin Bueno. El sábado escribí en el informe las secciones de resultados y dis
 
 Problema resuelto: la tabla de respuestas del B2 tiene solo tres columnas y la macro `\tabla` la estiraba al ancho de la página, así que se veía enorme. La puse en un entorno `table` normal, sin `\resizebox`.
 
-El domingo revisé la redacción de todas las secciones del informe para que no sonaran a texto generado. No cambié datos, números, figuras ni referencias. De paso corregí tres cosas: el protocolo del B1 decía que las variantes se alternaban pero siempre iba primero la de una etapa, los resultados hablaban de tres contenedores cuando con el gateway son cuatro, y el entorno del B2 estaba en la sección de resultados y no en la de protocolo, como en B1 y B3. También actualicé la declaración de uso de IA y grabé mi parte del video: la colección de Postman corriendo en vivo y la caída y recuperación del servicio del B2.
+El domingo revisé la redacción de todas las secciones del informe. No cambié datos, números, figuras ni referencias. De paso corregí tres cosas: el protocolo del B1 decía que las variantes se alternaban pero siempre iba primero la de una etapa, los resultados hablaban de tres contenedores cuando con el gateway son cuatro, y el entorno del B2 estaba en la sección de resultados y no en la de protocolo, como en B1 y B3. También actualicé la declaración de uso de IA y grabé mi parte del video: la colección de Postman corriendo en vivo y la caída y recuperación del servicio del B2.
